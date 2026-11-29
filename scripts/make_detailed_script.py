@@ -439,10 +439,6 @@ s += Q("What is VES and how is it different from profiling?",
 s += Q("What is an ABEM Terrameter?",
        "It is a resistivity instrument — // it sends current into the ground and measures voltage, // and calculates resistance, "
        "which we convert to apparent resistivity.")
-s += Q("How could resistivity or IP help gold exploration?",
-       "Silicified quartz veins are often resistive, // and clay alteration is conductive, // so resistivity can map alteration and "
-       "structures. // Induced polarisation measures chargeability, // which is high where there are disseminated sulphides. // "
-       "Neither proves gold, but they add evidence.")
 s += Q("Which field method was hardest and why?",
        "Seismic refraction, // because picking first arrivals in noisy records needs care, // and a small picking error changes the "
        "depth. // It taught me to check data quality before interpreting.")
@@ -571,11 +567,10 @@ s += Q("How does spectral depth estimation work?",
        "I take the 2D Fourier transform of the gravity grid // and average the power in rings — the radially averaged power spectrum. "
        "// Plotting log of power against wavenumber gives straight segments. // Deep sources dominate low wavenumbers, shallow ones "
        "high wavenumbers. // The slope of each segment gives the depth of that source layer.",
-       "If wavenumber is in cycles per kilometre, // depth is roughly minus the slope divided by 4π. // This is the Spector and Grant "
-       "approach. // The result is an average depth for the whole window, // and it depends on window size and on choosing the "
+       "The result is an average depth for the whole window, // and it depends on window size and on choosing the "
        "segments carefully.")
 s += Q("What is upward continuation?",
-       "It calculates what the field would look like if measured higher up. // In the Fourier domain we multiply by e to the minus k h. "
+       "It calculates what the field would look like if measured higher up. "
        "// Short wavelengths from shallow sources fade quickly, // so the regional, deeper field remains. // Subtracting it from the "
        "original gives the residual.")
 s += Q("What is HGM?",
@@ -601,8 +596,7 @@ s += Q("What did you find?",
        "lineaments — the faults and major structural discontinuities. // And the 2D weighted compact inversion reconstructed the "
        "subsurface density and resolved the slab geometry.")
 s += Q("What are the limitations of your project?",
-       "Gravity inversion is non-unique; // spectral depths are averages; // and I had no seismic or well data to constrain the model. "
-       "// With more time, I would use seismic or receiver-function depths as constraints.")
+       "Gravity inversion is non-unique; // spectral depths are averages; // and I had no seismic or well data to constrain the model. ")
 s += Q("How is this relevant to gold exploration?",
        "It is not a gold project. // But the skills transfer directly: // processing potential-field data, filtering, edge detection to "
        "map faults, depth estimation and inversion. // In your system, the same filters — upward continuation and tilt — are used on "
@@ -616,8 +610,8 @@ s += Q("Explain this project.",
        "third-order polynomial surface to remove the regional field and keep the residual. // For the magnetic data, I applied IGRF "
        "correction, // used the Hilbert transform, // and produced RTP maps for structural interpretation.")
 s += Q("What are the gravity corrections?",
-       "Latitude correction for Earth’s shape and rotation; // free-air correction for height — about 0.3086 milligal per metre; // "
-       "Bouguer correction for the rock between the station and the datum — 0.0419 times density milligal per metre; // and terrain "
+       "Latitude correction for Earth’s shape and rotation; // free-air correction for height; // "
+       "Bouguer correction for the rock between the station and the datum; // and terrain "
        "correction for nearby hills and valleys. // Also drift and tide corrections from repeat base readings.")
 s += Q("Free-air vs Bouguer anomaly?",
        "Free-air corrects only for height. // Bouguer also removes the attraction of the rock slab under the station, // so it shows "
@@ -881,9 +875,6 @@ s += Q("How do you stop LLM hallucination?",
 s += Q("Did you write all the code yourself?",
        "I built it with AI-assisted coding, // which let me build a full prototype in two days. // But I designed the workflow, checked every "
        "result, and I can explain every step.")
-s += Q("What would you improve first?",
-       "Kriging for soils, checking RTP at low latitude, tuning fuzzy rules with geologists, stricter confidence, and a real LLM-built Library.")
-
 # ================================================================== PART 20
 s += section(20, "Gold project — technical questions: geology")
 s += Q("Mineral occurrence, deposit, prospect, prospectivity — difference?",
@@ -939,23 +930,12 @@ s += Q("Remanent vs induced magnetisation?",
 s += Q("What is the analytic signal?",
        "The combined amplitude of the horizontal and vertical derivatives. // Its peaks are over source edges, // and it depends much less on "
        "magnetisation direction — useful near the equator.")
-s += Q("What is Euler deconvolution?",
-       "A method that estimates source positions and depths from the field and its derivatives, // using a structural index for the source shape.")
 s += Q("What is an aeromagnetic survey?",
        "A magnetometer flown on a plane or helicopter along parallel lines at fixed height and spacing, // with tie lines to level the data.")
 s += Q("GM counter vs gamma-ray spectrometer?",
        "A GM counter gives total counts. // A spectrometer measures gamma energies and separates K, U and Th.")
 s += Q("SP vs resistivity?",
        "SP is passive — natural voltages. // Resistivity is active — we inject current and measure voltage.")
-s += Q("What is IP?",
-       "Induced polarisation: after switching off the current, the voltage decays slowly where minerals store charge — chargeability. // "
-       "Disseminated sulphides give high chargeability.")
-s += Q("What is EM surveying?",
-       "A transmitter creates a changing magnetic field, // which induces currents in conductors underground; // their secondary field is "
-       "measured. // It maps conductivity.")
-s += Q("Which geophysics would you add to the gold project?",
-       "IP and resistivity for sulphides and silicified veins, // gravity for structure, // and magnetic inversion for depth.")
-
 # ================================================================== PART 22
 s += section(22, "Gold project — technical questions: ML, GIS and LLMs")
 s += Q("Features vs labels?",
@@ -966,7 +946,7 @@ s += Q("What is feature engineering?",
 s += Q("Random Forest, simply?",
        "Many decision trees, each trained on a random sample with random features, // and they vote. // The vote is more stable than one tree.")
 s += Q("Gradient boosting, simply?",
-       "Trees built one after another, each fixing the previous errors. // XGBoost, LightGBM and CatBoost are examples. // Powerful, but can "
+       "Trees built one after another, each fixing the previous errors. // LightGBM, which we used, is one example. // Powerful, but can "
        "overfit small data.")
 s += Q("Bagging vs boosting?",
        "Bagging trains models independently and averages — reduces variance. // Boosting trains in sequence to correct errors — reduces bias.")
@@ -996,10 +976,6 @@ s += Q("Why not replace missing values with zero?",
        "Zero is a real measurement; missing means unknown. // Zero creates false signals. // First understand why it is missing.")
 s += Q("IDW vs kriging?",
        "IDW weights by distance. // Kriging uses the variogram — the spatial correlation — and gives an error estimate.")
-s += Q("What is RAG? Embeddings?",
-       "RAG retrieves relevant documents and gives them to the LLM as context, with sources. // Embeddings turn text into vectors so similar "
-       "texts can be found. // But similar words do not always mean similar geology.")
-
 # ================================================================== PART 23
 s += section(23, "Gold project — scenario questions")
 s += Q("We give you magnetic, radiometric and soil data. How do you start?",
