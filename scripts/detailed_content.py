@@ -288,7 +288,7 @@ def build(h):
     ]
 
     # ============================================================ CV — Payakaraopeta
-    PRE["CV — Project 4: gravity and magnetic anomalies (Payakaraopeta)"] = [
+    PRE["CV — Project 4: Subsurface Mapping Using Gravity and Magnetic Anomalies"] = [
         LEARN("Gravity processing in order", [
             "Remove instrument <b>drift</b> (repeat base readings) → <b>latitude</b> correction → <b>free-air</b> correction for height → "
             "<b>Bouguer</b> correction for the rock between station and datum → <b>terrain</b> correction. The result, the <b>Bouguer "
@@ -303,7 +303,7 @@ def build(h):
             "signal</b>, which peaks over the edges of magnetic bodies.",
         ]),
     ]
-    POST["CV — Project 4: gravity and magnetic anomalies (Payakaraopeta)"] = [
+    POST["CV — Project 4: Subsurface Mapping Using Gravity and Magnetic Anomalies"] = [
         P("More cross-questions", "h2"),
         *Q("Why 2.67 g/cc as Bouguer density?",
            "It is the standard average density of the upper continental crust. // If local rocks are known to differ, a better value can be "

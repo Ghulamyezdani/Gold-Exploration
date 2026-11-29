@@ -74,12 +74,24 @@ def P(t, st="body"):
     return Paragraph(t, S[st] if isinstance(st, str) else st)
 
 
+_SIMPLE = [("delineated", "mapped"), ("Delineated", "Mapped"), ("hydrothermal fluids", "hot fluids"),
+           ("Hydrothermal fluids", "Hot fluids"), ("lithological", "rock-type"), ("lithology", "rock type"),
+           ("transparent decision-support framework", "clear, explainable decision tool"),
+           ("precipitates", "drops out"), ("orchestrating", "connecting"), ("orchestrated", "connected")]
+
+
+def simple(t):
+    for a, b in _SIMPLE:
+        t = t.replace(a, b)
+    return t
+
+
 def SAY(t):
-    return P(fmt(t), "say")
+    return P(fmt(simple(t)), "say")
 
 
 def MORE(t):
-    return KeepTogether([P("IF THEY PUSH FURTHER ↓", "lbl"), P(fmt(t), "more")])
+    return KeepTogether([P("IF THEY PUSH FURTHER ↓", "lbl"), P(fmt(simple(t)), "more")])
 
 
 def VER(t):
@@ -118,7 +130,7 @@ def table(rows, widths, head=True):
 
 def LEARN(title, paras):
     out = [P("<font color='#44506A'>■</font> UNDERSTAND IT FIRST — " + title.upper(), "learnlbl")]
-    out += [P(x, "learn") for x in paras]
+    out += [P(simple(x), "learn") for x in paras]
     return out
 
 
@@ -284,14 +296,13 @@ s.append(P("1-minute version (default)", "h2"))
 s.append(SAY(
     "Thank you. // My name is Ghulam Yezdani. // I am in the fourth year of the five-year BS–MS dual degree in Exploration "
     "Geophysics at IIT Kharagpur. //<br/><br/>"
-    "My interest is where geoscience meets data science. // In the field, I have trained in seismic refraction and MASW, "
-    "// resistivity and vertical electrical sounding, // self-potential, // and radiometric surveys, // and I did geological "
-    "mapping in Odisha. //<br/><br/>"
-    "In my projects, I processed gravity and magnetic data — // RTP, tilt angle, upward continuation, spectral depth "
-    "estimation — // and built a 2D gravity inversion for the Andaman–Nicobar subduction zone. // I have also built "
-    "machine-learning models for lithofacies classification from well logs, // and a CNN for seismic facies. //<br/><br/>"
-    "Your Integrated Gold Exploration Targeting System combines exactly these two sides, // so to prepare, I built a working "
-    "prototype of its workflow, // and I would be happy to show it."))
+    "I like working where earth science meets data science. // In the field, I have done seismic surveys, // electrical surveys — "
+    "resistivity, vertical electrical sounding and self-potential — // radiometric surveys, // and geological mapping in Odisha. //<br/><br/>"
+    "In my projects, I processed gravity and magnetic data — // for example, I made RTP magnetic maps, // estimated how deep rock layers "
+    "are, // and built a gravity model of the Andaman–Nicobar subduction zone in MATLAB. // I have also built machine-learning models that "
+    "predict rock types from well logs, // and a deep-learning model that recognises patterns in seismic data. //<br/><br/>"
+    "Your gold targeting project combines exactly these two sides, // so to prepare, I built a working prototype of it, // and I "
+    "would be happy to show it."))
 s.append(P("2-minute version (if they say “take your time” or “tell us in detail”)", "h2"))
 s.append(SAY(
     "My name is Ghulam Yezdani, // and I am a fourth-year student of the five-year BS–MS dual degree in Exploration "
@@ -363,95 +374,39 @@ s += Q("Your CV says “self-declared, CDC could not verify”. What does that m
 # ================================================================== PART 7
 s += section(7, "CV — Training: geophysical field training",
              "CV: Geophysical Field Training, West Bengal, Nov–Dec 2025 (Prof. P. S. Gupta, Prof. Dip Singh, Prof. S. P. Sharma).")
-s += Q("Tell us about your geophysical field training.",
-       "In November–December 2025 we had field training in West Bengal. // In the seismic part, we did 2D seismic refraction and "
-       "MASW surveys — // source generation, geophone layout and multi-profile acquisition — // and processed the data in Rayfract "
-       "and SoilSpy to make velocity models. // In the radiometric and electrical part, we did radiometric profiling with a GM "
-       "counter, // self-potential with copper–copper sulphate electrodes, // and resistivity profiling and vertical electrical "
-       "sounding with an ABEM Terrameter. // Then we processed and interpreted the data to find anomalies and lithological changes.",
-       "What I learned most is that data quality starts in the field: // geophone coupling, electrode contact, noise, and "
-       "recording positions correctly. // A model is only as good as the data going into it — // which is very relevant to your "
-       "targeting system.")
+s += Q('Tell us about your geophysical field training.', 'In November and December 2025, our class did geophysical field training in West Bengal, // guided by Professor P. S. Gupta, Professor Dip Singh and Professor S. P. Sharma. // We worked in two parts — a seismic part, and a radiometric and electrical part. //<br/><br/><b>The seismic part.</b> // We did 2D seismic refraction and MASW surveys. // First we generated the seismic waves ourselves at the surface. // Then we laid out a line of geophones, the small sensors that record ground movement, // and recorded the waves along several lines, one after another. // Then we picked the time when the first wave arrived at each geophone, // and we used Rayfract software to turn those times into a picture of how fast waves travel under the ground. // Fast means hard rock, slow means soft soil. // For MASW we used SoilSpy. // MASW uses the waves that travel along the surface, // and gives the shear-wave speed with depth — which tells us how stiff the ground is. //<br/><br/><b>The radiometric part.</b> // We walked along a line with a GM counter, // which counts natural radiation from the rocks and soil. // At each point we counted for the same time and wrote down the number. // Changes along the line showed changes in soil and rock. //<br/><br/><b>The electrical part.</b> // We did self-potential surveys — measuring the natural voltage in the ground — // with special copper and copper-sulphate electrodes that do not create their own voltage. // We also did resistivity profiling and vertical electrical sounding with an ABEM Terrameter. // Here we push electric current into the ground and measure the voltage, // which tells us how easily current flows — wet clay lets it flow, hard dry rock does not. // In profiling we moved along a line to see changes from place to place; // in sounding we spread the electrodes wider and wider at one point to see changes with depth. //<br/><br/><b>What we got and what I learned.</b> // We processed all the data, made profiles and models, // and found anomalies and changes of rock type under the ground. // The biggest lesson for me was that good data starts in the field — // good contact of sensors, careful notes of positions, repeating doubtful readings. // A model is only as good as its data, // and that is exactly what the cleaning step of your gold system is about.', 'Of all the methods, the radiometric work is closest to your project, // because your gold system uses potassium and thorium data to find altered rock.')
 s.append(P("Seismic refraction", "h3"))
-s += Q("What is seismic refraction?",
-       "We create a seismic wave at the surface — with a hammer or weight drop — // and record arrival times with a line of "
-       "geophones. // When a wave reaches a faster layer below, it bends along the boundary and comes back up. // From the arrival "
-       "times we calculate the velocity of each layer and its depth.",
-       "On a travel-time graph, each straight segment is one layer; // the slope gives 1/velocity. // The crossover distance and "
-       "intercept time give the depth. // Refraction needs velocity to increase with depth — // a slower layer under a faster one, "
-       "called a hidden or low-velocity layer, cannot be seen.")
-s += Q("What does Rayfract do?",
-       "Rayfract is software for refraction tomography. // Instead of assuming flat layers, it builds a 2D velocity model from "
-       "first-arrival times // and improves it step by step until the calculated times match the picked times.")
+s += Q('What is seismic refraction?', 'We make a seismic wave at the surface // and record when it arrives at a line of geophones. // When the wave reaches a faster rock layer below, it travels along the top of that layer and comes back up. // From the arrival times we work out how fast each layer is and how deep it is.', 'On a graph of time against distance, each straight line belongs to one layer. // It only works when the layers get faster with depth.')
+s += Q('What does Rayfract do?', 'Rayfract turns the first-arrival times into a 2D picture of wave speed under the ground, // improving the picture step by step until it matches the recorded times.')
 s += Q("What did you personally do in the seismic survey?",
        "I helped lay out the geophones and cables, // took part in generating the source and recording shots, // and then picked "
        "first arrivals and built the velocity model in the software.")
 s.append(P("MASW", "h3"))
-s += Q("What is MASW?",
-       "Multichannel Analysis of Surface Waves. // Surface waves — mainly Rayleigh waves — travel at different speeds at different "
-       "frequencies; // low frequencies feel deeper ground. // We record them with many geophones, // make a dispersion curve — "
-       "velocity against frequency — // and invert it to get shear-wave velocity with depth.",
-       "Shear-wave velocity, Vs, tells us about stiffness of the ground. // It is used for engineering site classification, // and "
-       "in exploration for near-surface layering and weathering depth.")
-s += Q("Difference between refraction and MASW?",
-       "Refraction uses first-arrival body waves and mainly gives P-wave velocity and layer depths. // MASW uses surface waves and "
-       "gives shear-wave velocity profiles, // and it works even when a slow layer lies under a fast one.")
-s += Q("What is SoilSpy?", "It is the system and software we used for MASW acquisition and processing — // recording the surface "
-       "waves and producing the dispersion curves and Vs profile.")
+s += Q('What is MASW?', 'MASW means Multichannel Analysis of Surface Waves. // Waves that travel along the surface go deeper when their frequency is lower, // and their speed changes with depth. // We record them with many geophones, // and from that we calculate the shear-wave speed at each depth, // which tells us how stiff the ground is.')
+s += Q('Difference between refraction and MASW?', 'Refraction uses the first waves that arrive and mainly gives layer speeds and depths. // MASW uses surface waves and gives shear-wave speed with depth, // and it still works when a soft layer lies under a hard one.')
+s += Q('What is SoilSpy?', 'It is what we used for the MASW part — recording the surface waves and getting the shear-wave speed profile.')
 s.append(P("Radiometric survey", "h3"))
-s += Q("How did you do radiometric profiling?",
-       "We used a GM counter — a Geiger–Müller counter — // and took readings at regular stations along a profile, // counting "
-       "radiation for a fixed time at each point. // Then we plotted counts along the profile to see changes linked to rock type "
-       "and weathering.")
-s += Q("What is the limitation of a GM counter?",
-       "It gives total counts. // It cannot separate potassium, uranium and thorium. // For that we need a gamma-ray spectrometer, // "
-       "which measures the energy of each gamma ray. // Your project uses K and Th data, which come from spectrometer surveys.",
-       "Readings also need background correction, // the same counting time at every station, // and the result depends on soil "
-       "cover and moisture.")
+s += Q('How did you do radiometric profiling?', 'We walked along a line with a GM counter, // stopping at regular points, // and counted the natural radiation for the same time at each point. // Then we plotted the counts along the line to see changes in soil and rock.')
+s += Q('What is the limitation of a GM counter?', 'It only counts total radiation. // It cannot tell potassium, uranium and thorium apart. // For that we need a gamma-ray spectrometer — and your potassium and thorium data come from that kind of survey.')
 s += Q("How is your radiometric experience relevant to us?",
        "Your project has a radiometric K and Th layer. // I understand how natural radiation is measured and how noisy it can be. // "
        "And I know why K/Th is useful: // alteration adds potassium while thorium stays almost the same, // so the ratio highlights "
        "alteration. // But high K/Th is not unique to gold.")
 s.append(P("Self-potential (SP)", "h3"))
-s += Q("What is the self-potential method?",
-       "SP is a passive method: // we do not inject current. // We measure natural voltages in the ground between two electrodes. // "
-       "These come from electrochemical effects — for example around sulphide bodies — // and from groundwater flow.")
-s += Q("Why copper–copper sulphate electrodes?",
-       "Because they are non-polarising. // A plain metal stake creates its own small voltage at the contact with soil, // which "
-       "spoils the measurement. // The copper sulphate solution gives a stable contact.")
-s += Q("What does an SP anomaly over a sulphide body look like?",
-       "Usually a negative anomaly over the top of the body, // because of the electrochemical cell between the oxidising upper "
-       "part and the reducing lower part. // But SP anomalies can also come from water flow, // so they are not unique.")
+s += Q('What is the self-potential method?', 'We measure the natural voltage in the ground between two electrodes — // we do not send any current. // These voltages come from water moving through the ground, and from some minerals, like sulphides, that act like a small battery.')
+s += Q('Why copper–copper sulphate electrodes?', 'A plain metal stake creates its own small voltage where it touches the soil, which would spoil the reading. // Copper in copper-sulphate solution gives a steady contact, so we measure only the ground’s voltage.')
+s += Q('What does an SP anomaly over a sulphide body look like?', 'Usually a negative anomaly over the top of the body, // because the body works like a natural battery. // But water flow can also cause SP anomalies, so they are not proof of minerals.')
 s.append(P("Resistivity and VES", "h3"))
-s += Q("What is electrical resistivity?",
-       "How strongly a material resists electric current, // measured in ohm-metres. // It depends on rock type, porosity, water "
-       "content, salinity, clay and minerals. // Clay and salty water are conductive; // dry, solid rock and quartz veins are "
-       "resistive.")
-s += Q("How does a resistivity survey work?",
-       "Two current electrodes inject current, // two potential electrodes measure the voltage. // From current, voltage and a "
-       "geometric factor for the electrode layout, // we calculate apparent resistivity.")
-s += Q("What is VES and how is it different from profiling?",
-       "Vertical Electrical Sounding: // we keep the centre fixed and expand the electrode spacing, // so the current goes deeper — "
-       "// it gives resistivity changing with depth at one point. // Profiling keeps the spacing fixed and moves along a line — // it "
-       "shows lateral changes.",
-       "VES is usually done with the Schlumberger array, // profiling often with Wenner. // The VES curve is interpreted as layers "
-       "with resistivity and thickness, // by curve matching or inversion.")
-s += Q("What is an ABEM Terrameter?",
-       "It is a resistivity instrument — // it sends current into the ground and measures voltage, // and calculates resistance, "
-       "which we convert to apparent resistivity.")
-s += Q("Which field method was hardest and why?",
-       "Seismic refraction, // because picking first arrivals in noisy records needs care, // and a small picking error changes the "
-       "depth. // It taught me to check data quality before interpreting.")
-
+s += Q('What is electrical resistivity?', 'How strongly a material blocks electric current. // Wet clay and salty water let current flow easily; // dry, hard rock and quartz veins block it.')
+s += Q('How does a resistivity survey work?', 'Two electrodes push current into the ground, // two other electrodes measure the voltage, // and from current, voltage and the distance between electrodes we calculate the resistivity.')
+s += Q('What is VES and how is it different from profiling?', 'VES means vertical electrical sounding. // We keep the centre fixed and move the electrodes further apart step by step, // so the current goes deeper — // that tells us how resistivity changes with depth at one spot. // In profiling we keep the spacing fixed and move along a line, // which shows changes from place to place.')
+s += Q('What is an ABEM Terrameter?', 'It is the instrument we used for resistivity. // It sends current into the ground, measures the voltage, // and gives the resistance, which we turn into resistivity.')
+s += Q('Which field method was hardest and why?', 'Seismic refraction, // because picking the exact first-arrival time in a noisy record is tricky, // and a small mistake changes the depth. // It taught me to check data quality before interpreting.')
 # ================================================================== PART 8
 s += section(8, "CV — Training: geological field training",
              "CV: Geological Field Training, Odisha, Dec 2024 — dykes, folds, faults, contacts, strike & dip, beach profiling at "
              "Bangriposi and Dagara Beach, coastal and fluvial processes.")
-s += Q("Tell us about your geological field training.",
-       "In December 2024 we did geological field training in Odisha. // We examined dykes, folds, faults and lithological "
-       "contacts, // and measured strike and dip with a clinocompass, // using topographic maps to locate ourselves. // We also did "
-       "beach profiling and geological surveys at Bangriposi and Dagara Beach, // and interpreted coastal and river processes — "
-       "erosion, paleochannels and stratigraphy — // to understand how the area evolved.")
+s += Q('Tell us about your geological field training.', 'In December 2024 we did geological field training in Odisha. // The aim was to learn how to read rocks and structures directly in the field. //<br/><br/><b>Structures.</b> // We looked at dykes — sheets of old magma that cut through other rocks; // folds — rock layers that were bent; // faults — breaks where the rock has moved; // and contacts — the boundary lines between two different rocks. // For each one I measured strike and dip with a clinocompass. // Strike is the direction of the rock surface, and dip is how steeply it slopes. // We used topographic maps to find our position and mark each measurement. //<br/><br/><b>Beach and land survey.</b> // At Bangriposi and Dagara Beach we did beach profiling and geological surveys — // measuring the shape of the beach from the land to the water, // and describing the rocks and sediments. //<br/><br/><b>Reading the history of the area.</b> // From erosion features, old river channels called paleochannels, and the order of sediment layers, // we worked out how the coast and the rivers changed over time — // in other words, how the area evolved. //<br/><br/><b>Why it matters for gold.</b> // Gold-bearing fluids travel through faults and broken rock. // In this training I learned to recognise and measure exactly those structures, // and in my gold prototype, faults become features like distance to the nearest fault, // and fault direction decides which way to drill.', 'We did not study gold veins there — the training was about structures, rock types and coastal processes. // But the skill of finding and measuring structures is the same skill used to map veins.')
 s += Q("What are strike and dip?",
        "Strike is the direction of a horizontal line on a tilted plane. // Dip is the steepest angle of the plane from horizontal, "
        "// with its direction. // For example, “strike 040, dip 60 towards south-east”.",
@@ -488,21 +443,10 @@ s += Q("Did you see any mineralisation or gold-bearing veins?",
 s += section(9, "CV — Project 1: ML lithofacies classification (Jun–Jul 2026)",
              "CV: SEG 2016 dataset, 4,149 well-log samples, 9 wells; preprocessing, feature engineering, normalisation, EDA; 4 ML "
              "models; accuracy, macro F1, confusion matrix; hyperparameter tuning; feature importance.")
-s += Q("Explain your lithofacies project.",
-       "The task was to predict rock type — lithofacies — from well logs, // so geologists do not have to label every metre by hand. // "
-       "I used the SEG 2016 machine-learning contest dataset: 4,149 samples from 9 wells. // I cleaned and normalised the logs, // did "
-       "exploratory analysis and feature engineering, // and compared four models using accuracy, macro F1 and the confusion matrix. "
-       "// Then I tuned hyperparameters and looked at feature importance.")
-s += Q("What is in the SEG 2016 dataset?",
-       "Wells from the Hugoton and Panoma gas fields in Kansas. // The logs are gamma ray, resistivity, neutron–density porosity "
-       "difference and average, photoelectric effect, // plus a marine/non-marine indicator and relative position. // There are nine "
-       "facies, from sandstones and siltstones to mudstones, wackestones, dolomite, packstones and bafflestone.")
-s += Q("Why macro F1 instead of accuracy?",
-       "The facies are imbalanced — some classes are rare. // Accuracy can look high by predicting common classes well. // Macro F1 "
-       "averages F1 equally over all classes, // so rare facies count as much as common ones.")
-s += Q("What does the confusion matrix show?",
-       "Which classes are mixed up. // In this dataset, most mistakes are between neighbouring facies — // like a fine siltstone vs a "
-       "coarse siltstone — // which is geologically understandable.")
+s += Q('Explain your lithofacies project.', 'This project was in June and July 2026. //<br/><br/><b>The problem.</b> // When a well is drilled, geologists want to know which rock type — called the lithofacies — is at each depth. // Labelling every metre by hand is slow. // So the goal was to teach a computer to predict the rock type from well logs. // Well logs are measurements taken down the hole — like natural radioactivity, electrical resistance and porosity. //<br/><br/><b>The data.</b> // I used the public SEG 2016 machine-learning dataset: // 4,149 samples from 9 wells, each sample with several log values and a known rock type. //<br/><br/><b>What I did, step by step.</b> // First I explored the data — looked at the ranges, missing values, and how many samples each rock type had. // Then I cleaned it and engineered features — made new useful columns from the logs. // I normalised the logs, so that logs with big numbers did not dominate the ones with small numbers. // Then I trained four different machine-learning models and compared them. //<br/><br/><b>How I judged them.</b> // I used accuracy — the share of correct answers; // macro F1 — which gives every rock type equal importance, so rare rock types are not ignored; // and the confusion matrix — a table that shows which rock types get mixed up. // Then I tuned the settings of the models to get the best performance, // and looked at feature importance — which logs helped the model most. //<br/><br/><b>What I learned.</b> // Most mistakes were between rock types that look similar on logs, which makes geological sense, // and I learned to always test a model on data it has never seen. // The same steps — clean, build features, compare models, test honestly, explain — // are exactly what I used in the machine-learning part of my gold prototype.', 'If I did it again I would test by holding out whole wells, // because samples from the same well are very similar — // the same idea as testing on whole areas in the gold project.')
+s += Q('What is in the SEG 2016 dataset?', 'Well logs from gas fields in Kansas, USA. // The logs include natural radioactivity, electrical resistance, porosity and a mineral-type log called the photoelectric factor, // plus information on whether the rock is marine or non-marine. // Each sample is labelled with one of nine rock types — from sandstones and siltstones to limestones and dolomite.')
+s += Q('Why macro F1 instead of accuracy?', 'Some rock types are rare. // A model can get high accuracy by being good only at the common ones. // Macro F1 gives every rock type the same importance, // so the rare ones are not ignored.')
+s += Q('What does the confusion matrix show?', 'A table of which rock types the model mixes up. // Most mistakes were between rock types that look alike on logs — // which makes geological sense.')
 s += Q("How did you split training and testing?",
        "Samples from the same well are very similar, // so the strict way to test is to hold out whole wells — // a model must "
        "work on a new well. // That is exactly the same idea as spatial cross-validation in your gold project.")
@@ -519,22 +463,11 @@ s += Q("How does this relate to Sun Valley?",
 # ================================================================== PART 10
 s += section(10, "CV — Project 2: F3 Netherlands seismic facies (Jul 2026)",
              "CV: F3 dataset; normalisation, patch extraction, augmentation; CNN models; metrics; tuning; visualisation.")
-s += Q("Explain your seismic facies project.",
-       "The goal was to classify seismic facies automatically in a 3D seismic volume. // I used the F3 block from the Dutch North Sea. "
-       "// I normalised the amplitudes, // cut the sections into small patches, // used augmentation like flipping and small shifts, // "
-       "trained and compared CNN models, // tuned them, and visualised the predicted facies on sections.")
-s += Q("What are the facies in F3?",
-       "The public benchmark has six classes: // Upper, Middle and Lower North Sea groups, // Rijnland and Chalk, // Scruff, // and "
-       "Zechstein.")
-s += Q("Why patches?",
-       "A full section is too large for the network and there are few labelled volumes. // Patches give many training examples, // and "
-       "each patch is labelled by its centre pixel or as a whole.")
-s += Q("What is the main risk in splitting F3 data?",
-       "Leakage: // neighbouring inlines are almost identical. // If training and test patches come from adjacent lines, the score is too "
-       "high. // The test region must be separate — // the same lesson as spatial cross-validation.")
-s += Q("What is a CNN, simply?",
-       "A neural network that slides small filters over an image // to detect edges, textures and shapes, // and combines them in deeper "
-       "layers to recognise patterns — here, seismic reflection patterns.")
+s += Q('Explain your seismic facies project.', 'This was a deep-learning project in July 2026. //<br/><br/><b>The problem.</b> // Seismic data is like an ultrasound picture of the ground. // Different rock packages show different patterns in that picture — smooth parallel lines, messy chaotic areas, and so on. // These patterns are called seismic facies. // Marking them by hand on a big 3D survey takes a long time, // so the goal was to let a computer do it. //<br/><br/><b>The data.</b> // I used the public F3 dataset from the Netherlands North Sea, // which has labelled rock units. //<br/><br/><b>What I did, step by step.</b> // First I normalised the seismic amplitudes, so that the strength of the signal was on a similar scale everywhere. // Then I cut the big seismic sections into small square pieces, called patches — // each patch is one training example. // I used data augmentation — flipping and slightly shifting patches — // to create more varied examples and help the model learn better. // Then I built and compared CNN models — // a CNN is a type of neural network that is very good at recognising patterns in images. //<br/><br/><b>How I judged them.</b> // I measured the models with standard evaluation scores, // tuned their settings, // and showed the predicted facies on the seismic sections, // so I could check them by eye against the geology. //<br/><br/><b>What I learned.</b> // Neighbouring seismic lines look almost the same, // so the test data must come from a separate area, otherwise the score looks too good. // That lesson is exactly why I use spatial testing in my gold prototype.', 'The main risk is that training and test patches come from neighbouring lines — // then the model has basically seen the answer. // Keeping the test area separate solves it.')
+s += Q('What are the facies in F3?', 'The public labels have six rock units: // the Upper, Middle and Lower North Sea groups, // Rijnland and Chalk, // Scruff, // and Zechstein.')
+s += Q('Why patches?', 'A whole seismic section is too big for the network, and we have only a few labelled volumes. // Cutting it into small patches gives many training examples.')
+s += Q('What is the main risk in splitting F3 data?', 'Neighbouring seismic lines look almost the same. // If training and test patches come from neighbouring lines, the score looks too good. // The test area must be separate — the same idea as spatial testing in the gold project.')
+s += Q('What is a CNN, simply?', 'A neural network that slides small filters over an image to find edges and textures, // and combines them in deeper layers to recognise bigger patterns — here, seismic patterns.')
 s += Q("Which metrics did you use?",
        "Standard segmentation metrics — // pixel accuracy, class accuracy and mean intersection-over-union, // because some facies are "
        "thin and rare, so overall accuracy alone is not enough.")
@@ -543,116 +476,42 @@ s += Q("Which metrics did you use?",
 s += section(11, "CV — Project 3: Andaman–Nicobar subduction zone (MATLAB)",
              "CV: WGM2012 gravity + GEBCO bathymetry, UTM mapping; basement ≈ 2.5 km, Moho ≈ 25 km by spectral analysis, upward "
              "continuation, power spectrum; HGM, Tilt Angle, Shape Index; 2D weighted compact gravity inversion; slab geometry.")
-s += Q("Explain your Andaman–Nicobar project.",
-       "The goal was to understand the crust and subduction structure of the Andaman–Nicobar region using gravity. // I used "
-       "WGM2012 gravity data and GEBCO bathymetry, // projected them to UTM so distances are in metres. // I estimated depths with "
-       "the power spectrum — // about 2.5 kilometres for the basement and about 25 kilometres for the Moho. // I used upward "
-       "continuation to separate regional and local signals, // and horizontal gradient, tilt angle and shape index to map faults "
-       "and structural boundaries. // Finally I wrote a 2D weighted compact gravity inversion in MATLAB // to reconstruct the "
-       "density structure and see the slab geometry.")
-s += Q("What is the tectonic setting there?",
-       "The Indian plate is subducting beneath the Burma–Sunda plate. // So we have a trench, an accretionary prism, the island arc "
-       "with volcanoes like Barren Island, // and a back-arc basin — the Andaman Sea. // It is very active — the 2004 Sumatra–Andaman "
-       "earthquake happened there.")
-s += Q("What is WGM2012?",
-       "The World Gravity Map 2012, from the Bureau Gravimétrique International. // It is a global gravity grid — // free-air, "
-       "Bouguer and isostatic anomalies — // built from a global gravity model and terrain data, // at about 2 arc-minute resolution.")
-s += Q("Why GEBCO bathymetry?",
-       "GEBCO is a global grid of sea-floor depth. // Offshore, the water layer strongly affects gravity, // so bathymetry helps "
-       "interpret anomalies and see features like the trench.")
-s += Q("Why convert to UTM?",
-       "Latitude and longitude are angles. // Filters, gradients and depth estimates need distances in metres, // so I projected the "
-       "grid to UTM.")
-s += Q("How does spectral depth estimation work?",
-       "I take the 2D Fourier transform of the gravity grid // and average the power in rings — the radially averaged power spectrum. "
-       "// Plotting log of power against wavenumber gives straight segments. // Deep sources dominate low wavenumbers, shallow ones "
-       "high wavenumbers. // The slope of each segment gives the depth of that source layer.",
-       "The result is an average depth for the whole window, // and it depends on window size and on choosing the "
-       "segments carefully.")
-s += Q("What is upward continuation?",
-       "It calculates what the field would look like if measured higher up. "
-       "// Short wavelengths from shallow sources fade quickly, // so the regional, deeper field remains. // Subtracting it from the "
-       "original gives the residual.")
-s += Q("What is HGM?",
-       "Horizontal gradient magnitude — // the square root of the sum of the squared x and y derivatives. // Its maxima lie over "
-       "steep boundaries, like faults or contacts.")
-s += Q("What is the tilt angle?",
-       "The arctangent of the vertical derivative divided by the horizontal gradient. // It ranges from minus 90 to plus 90 degrees. // "
-       "It balances strong and weak anomalies, // and the zero contour roughly follows source edges.")
-s += Q("What is the shape index?",
-       "It describes the local shape of the field surface from its curvatures — // from minus 1 to plus 1. // Negative values mean "
-       "valley or basin shapes, positive values ridge or dome shapes. // It helps classify structures.")
-s += Q("What is gravity inversion and what is the problem with it?",
-       "Forward modelling goes from a density model to gravity. // Inversion goes backwards: from observed gravity to a density model. "
-       "// The problem is non-uniqueness: // many different models can fit the same data. // So we add constraints.")
-s += Q("What is weighted compact inversion?",
-       "It is a 2D inversion where the subsurface is divided into cells. // A depth-weighting function stops all the density from being "
-       "placed near the surface, // and a compactness constraint favours small, solid bodies instead of smooth smears. // The idea of "
-       "compact inversion comes from Last and Kubik. // I used it to see the shape of the dense subducting slab.",
-       "Without depth weighting, gravity inversion puts the mass too shallow, // because gravity kernels decay with depth. // I tuned the "
-       "weights and stopped iterating when the fit to the data was good enough, // and checked that the model made geological sense.")
-s += Q("What did you find?",
-       "Basement at about 2.5 kilometres, // Moho at about 25 kilometres. // HGM, tilt angle and shape index delineated the tectonic "
-       "lineaments — the faults and major structural discontinuities. // And the 2D weighted compact inversion reconstructed the "
-       "subsurface density and resolved the slab geometry.")
-s += Q("What are the limitations of your project?",
-       "Gravity inversion is non-unique; // spectral depths are averages; // and I had no seismic or well data to constrain the model. ")
-s += Q("How is this relevant to gold exploration?",
-       "It is not a gold project. // But the skills transfer directly: // processing potential-field data, filtering, edge detection to "
-       "map faults, depth estimation and inversion. // In your system, the same filters — upward continuation and tilt — are used on "
-       "the magnetic data, // and fault mapping feeds the pathway features.")
-
+s += Q('Explain your Andaman–Nicobar project.', 'This was a MATLAB course project from February to April 2026. //<br/><br/><b>The question.</b> // The Andaman–Nicobar region is a subduction zone — // the Indian plate is sliding under the Burma–Sunda plate. // I wanted to see the structure under the sea floor: // how deep the hard basement rock is, how deep the crust ends, and how the sinking plate is shaped. //<br/><br/><b>The data.</b> // I used WGM2012, a world gravity map, // and GEBCO, a world map of sea-floor depth. // Gravity changes slightly with the weight of the rocks below — // heavy rock gives a little more gravity, light rock a little less. // I converted the maps to UTM coordinates, so all distances are in metres. //<br/><br/><b>Step 1 — depths.</b> // I used spectral analysis, also called the power spectrum. // It splits the gravity map into long and short waves. // Deep rocks only make long, smooth waves; shallow rocks also make short ones. // From the slope of these parts I estimated the basement at about 2.5 kilometres // and the Moho — the bottom of the crust — at about 25 kilometres. //<br/><br/><b>Step 2 — separating deep and shallow.</b> // I used upward continuation. // It shows the gravity as if measured from higher up, // so small shallow features fade and the big deep pattern remains. //<br/><br/><b>Step 3 — finding faults.</b> // I used three edge tools: // the horizontal gradient, which is highest where gravity changes fastest; // the tilt angle, which shows both strong and weak edges equally; // and the shape index, which tells whether a shape is like a basin, a valley, a ridge or a dome. // Together they mapped the main faults and structural breaks. //<br/><br/><b>Step 4 — the picture underground.</b> // I wrote a 2D weighted compact gravity inversion in MATLAB. // Inversion works backwards — from the gravity we measured to the rocks that could cause it. // Many answers can fit the same data, // so I added two rules: depth weighting, so the program does not put all the heavy rock near the surface, // and compactness, so it prefers solid, clear bodies. // The result showed how the density changes underground and the shape of the sinking slab. //<br/><br/><b>Why it matters for gold.</b> // It is not a gold project, // but I used the same tools — upward continuation and tilt — on the magnetic map of my gold prototype, // and the edge tools help map faults, which are the pathways for gold.', 'The main limit is that gravity alone cannot give one unique answer, // and the depths from the spectrum are averages for the whole area. // So I checked that the results made geological sense.')
+s += Q('What is the tectonic setting there?', 'The Indian plate is sliding down under the Burma–Sunda plate. // So from west to east we have a deep trench in the sea, // a pile of scraped-off sediments, // a line of volcanic islands like Barren Island, // and a basin behind them — the Andaman Sea. // It is very active — the big 2004 Sumatra–Andaman earthquake happened there.')
+s += Q('What is WGM2012?', 'WGM2012 is the World Gravity Map, made in 2012 by the International Gravimetric Bureau. // It is a free gravity map of the whole Earth, // with grid points about every 2 arc-minutes — a few kilometres apart.')
+s += Q('Why GEBCO bathymetry?', 'GEBCO is a free world map of sea-floor depth. // At sea, the deep water itself changes the gravity, // so knowing the sea-floor shape helps me read the gravity correctly and see features like the trench.')
+s += Q('Why convert to UTM?', 'Latitude and longitude are angles, not distances. // My filters and depth estimates need distances in metres, // so I converted the maps to UTM, which uses metres.')
+s += Q('How does spectral depth estimation work?', 'I break the gravity map into waves of different lengths, using a Fourier transform. // Then I plot how strong each wave length is. // Deep rocks only create long, smooth waves; shallow rocks also create short ones. // On the plot this gives straight parts, // and the steeper the part, the deeper the rock layer that made it.', 'The answer is an average depth for the whole area, // and it depends on choosing the straight parts carefully.')
+s += Q('What is upward continuation?', 'It calculates what the gravity would look like if we measured it from higher up. // From higher up, small shallow features fade away and only the big deep pattern remains. // Subtracting it from the original leaves the shallow, local features.')
+s += Q('What is HGM?', 'Horizontal gradient magnitude — how fast the gravity changes from place to place. // It is highest over sharp boundaries, like faults or the edge between two rocks.')
+s += Q('What is the tilt angle?', 'An angle made from how the field changes up-down and side-to-side. // It goes from minus 90 to plus 90 degrees. // Its big advantage is that weak and strong features look equally clear, // and its zero line roughly follows the edges of rock bodies.')
+s += Q('What is the shape index?', 'It describes the local shape of the gravity surface, from minus 1 to plus 1. // Negative means bowl or valley shapes, positive means ridge or dome shapes. // It helps to classify structures.')
+s += Q('What is gravity inversion and what is the problem with it?', 'Normally we go from rocks to gravity — that is forward modelling. // Inversion goes backwards: from the gravity we measured, to the rocks that could cause it. // The problem is that many different rock models can give the same gravity, // so we must add sensible rules to choose one.')
+s += Q('What is weighted compact inversion?', 'I divided the ground under my profile into many small boxes and let the program find the density of each box. // Two rules guide it. // Depth weighting stops it from putting all the heavy rock right under the surface. // Compactness makes it prefer solid, clear bodies instead of a blurry spread. // With these rules I could see the shape of the dense, sinking plate.', 'I kept improving the model step by step until the calculated gravity matched the measured gravity well enough, // and I checked that the result made geological sense.')
+s += Q('What did you find?', 'The basement is about 2.5 kilometres deep, // and the Moho, the bottom of the crust, about 25 kilometres. // The edge tools mapped the main faults and structural breaks, // and the inversion showed how density changes underground and the shape of the sinking slab.')
+s += Q('What are the limitations of your project?', 'Gravity alone cannot give one unique answer, // the depths from the spectrum are averages, // and I had no seismic or well data to check against.')
+s += Q('How is this relevant to gold exploration?', 'It is not a gold project. // But the tools are the same: // cleaning up potential-field maps, finding edges to map faults, and estimating depth. // In my gold prototype I used upward continuation and tilt on the magnetic map, // and faults are the pathways for gold.')
 # ================================================================== PART 12
-s += section(12, "CV — Project 4: gravity and magnetic anomalies (Payakaraopeta)",
+s += section(12, "CV — Project 4: Subsurface Mapping Using Gravity and Magnetic Anomalies",
              "CV: free-air and Bouguer anomalies; 3rd-order polynomial regional–residual; IGRF correction; Hilbert transform; RTP maps.")
-s += Q("Explain this project.",
-       "We processed gravity data from Payakaraopeta in Andhra Pradesh. // I calculated free-air and Bouguer anomalies, // then fitted a "
-       "third-order polynomial surface to remove the regional field and keep the residual. // For the magnetic data, I applied IGRF "
-       "correction, // used the Hilbert transform, // and produced RTP maps for structural interpretation.")
-s += Q("What are the gravity corrections?",
-       "Latitude correction for Earth’s shape and rotation; // free-air correction for height; // "
-       "Bouguer correction for the rock between the station and the datum; // and terrain "
-       "correction for nearby hills and valleys. // Also drift and tide corrections from repeat base readings.")
-s += Q("Free-air vs Bouguer anomaly?",
-       "Free-air corrects only for height. // Bouguer also removes the attraction of the rock slab under the station, // so it shows "
-       "density differences inside the crust better on land.")
-s += Q("Why a 3rd-order polynomial for the regional?",
-       "A low-order surface captures the smooth regional trend without following local anomalies. // First order is just a tilted plane; "
-       "// third order allows some curvature. // Too high an order would start removing the local anomalies we want.")
-s += Q("What is IGRF correction?",
-       "IGRF is the International Geomagnetic Reference Field — a model of Earth’s main field. // We subtract it from the measured total "
-       "field // to get the anomaly caused by local rocks.")
-s += Q("IGRF vs diurnal correction?",
-       "Diurnal correction removes time changes during the day, using a base-station magnetometer. // IGRF removes the large, steady "
-       "main field of the Earth.")
-s += Q("Why did you use the Hilbert transform?",
-       "In 2D profiles, the Hilbert transform links the horizontal and vertical derivatives of a potential field. // So from the "
-       "horizontal derivative we get the vertical derivative, // and together they give the analytic signal, // whose amplitude peaks "
-       "over the edges of sources.")
-s += Q("What is RTP and why use it?",
-       "Except at the poles, the Earth’s field is inclined, // so a magnetic body gives a lopsided anomaly with a high and a low, // "
-       "shifted from the body. // Reduction to pole transforms the data as if the field were vertical, // so the anomaly sits over its "
-       "source.",
-       "It assumes induced magnetisation in the present field direction; // remanent magnetisation breaks that. // At low magnetic "
-       "latitudes, like Central America, RTP becomes unstable, // so the analytic signal or tilt are safer.")
-
+s += Q('Explain this project.', 'This was a course project from January to April 2026 — Subsurface Mapping Using Gravity and Magnetic Anomalies. //<br/><br/><b>The gravity part.</b> // I processed gravity data from Payakaraopeta in Andhra Pradesh. // Raw gravity readings depend on many things besides the rocks — // the instrument slowly changes over time, gravity changes with latitude and height, and nearby hills pull too. // So I corrected step by step. // The free-air anomaly corrects for the height of each station. // The Bouguer anomaly also removes the pull of the rock layer between the station and sea level, // so what is left shows differences in rock density. //<br/><br/><b>Regional and residual.</b> // The gravity map mixes deep, wide features and shallow, local ones. // I fitted a smooth third-order polynomial surface to stand for the deep, regional part, // and subtracted it. // What remains — the residual — shows the local features I wanted to interpret. //<br/><br/><b>The magnetic part.</b> // In the same project I processed magnetic data. // First I removed the Earth’s main magnetic field using the IGRF model, // so only the effect of the local rocks was left. // Then I used the Hilbert transform, // which helps find the edges of magnetic bodies. // Finally I made RTP maps — reduced to the pole — // which move each magnetic anomaly so it sits right above the rock that causes it. // Then I used these maps to interpret the structures underground. //<br/><br/><b>Why it matters for gold.</b> // Your project uses an RTP magnetic map as one of its six layers. // I have done exactly this processing myself, // and in my gold prototype I used the same idea — removing the smooth regional part to find local magnetic lows, // which appear where hot fluids destroyed the magnetic mineral magnetite around gold deposits.', 'RTP is harder near the magnetic equator, // so for Nicaragua I would also check the analytic signal, // which comes from the same Hilbert-transform idea I used here.')
+s += Q('What are the gravity corrections?', 'First, drift — the instrument slowly changes, so we repeat readings at a base point. // Latitude — gravity is a bit stronger near the poles. // Free-air — gravity gets weaker as you go higher. // Bouguer — removes the pull of the rock between the station and sea level. // And terrain — nearby hills and valleys also pull.')
+s += Q('Free-air vs Bouguer anomaly?', 'Free-air corrects only for height. // Bouguer also removes the pull of the rock under the station, // so on land it shows the differences in rock density more clearly.')
+s += Q('Why a 3rd-order polynomial for the regional?', 'I needed a smooth surface for the deep, wide part of the gravity. // A flat tilted plane is too simple; // a third-order surface can bend a little; // but a higher order would start copying the local features I wanted to keep.')
+s += Q('What is IGRF correction?', 'IGRF is a model of the Earth’s own main magnetic field. // I subtract it from the measured field, // so what remains is the small part caused by the local rocks.')
+s += Q('IGRF vs diurnal correction?', 'The diurnal correction removes the small changes of the magnetic field during the day, using a base station. // IGRF removes the large, steady main field of the Earth.')
+s += Q('Why did you use the Hilbert transform?', 'Along a profile, the Hilbert transform connects how the field changes sideways with how it changes up and down. // Using both, we get the analytic signal, // which peaks right over the edges of magnetic bodies.')
+s += Q('What is RTP and why use it?', 'Except at the poles, the Earth’s magnetic field is tilted, // so a magnetic rock gives an uneven anomaly — a high on one side and a low on the other — shifted away from the rock. // RTP, reduction to the pole, recalculates the map as if we were at the magnetic pole, // so each anomaly sits right above the rock that causes it.', 'RTP assumes the rock is magnetised by today’s field. // Near the magnetic equator, like in Central America, it becomes less stable, // so the analytic signal or tilt are safer there.')
 # ================================================================== PART 13
 s += section(13, "CV — Competition: Smart India Hackathon (Sep 2025)",
              "CV: AI-powered Smart Crop Advisory Platform; EfficientNetB3, 95.85% training accuracy; multilingual speech in 3 "
              "languages; FastAPI backend orchestrating 2 AI models, LLM queries and multimodal pipelines.")
-s += Q("Tell us about your hackathon project.",
-       "In the Smart India Hackathon we built an AI crop-advisory platform for farmers. // A fine-tuned EfficientNetB3 model detects pests "
-       "from crop images, // a speech module lets farmers talk in three languages, // and an LLM gives advice. // I built the FastAPI "
-       "backend that connects the two AI models, the LLM queries and the image and voice inputs.")
+s += Q('Tell us about your hackathon project.', 'In September 2025, in the Smart India Hackathon, our team built an AI crop-advisory platform for farmers. //<br/><br/><b>The problem.</b> // Farmers often cannot identify a pest quickly, // and many prefer to speak in their own language rather than type. //<br/><br/><b>The image part.</b> // We fine-tuned an EfficientNetB3 model — // a well-known image-recognition network — // on a pest image dataset. // Fine-tuning means starting from a network that already knows general images, // and teaching it our pest classes. // It reached 95.85 percent training accuracy for pest prediction under different conditions. //<br/><br/><b>The voice part.</b> // We added speech recognition in three languages, // so a farmer can speak a question and get advice by voice in real time. //<br/><br/><b>My part — the backend.</b> // I built the FastAPI backend — // the server program that receives the farmer’s image or voice, // sends it to the right AI model, // sends questions to a large language model for advice, // and returns the answer to the app. // It connected two AI models, the LLM queries and the image and voice processing smoothly. //<br/><br/><b>What I learned.</b> // How to join several models and kinds of data into one simple tool for non-experts — // which is very close to what your gold system does for geologists and investors.', '95.85 percent is the training accuracy. // A model must also be checked on new data it has never seen, // and that lesson is why I report honest, held-out scores in my gold prototype.')
 s += Q("95.85% is training accuracy. What about validation?",
        "Good point — training accuracy alone can hide overfitting. // A model must also be checked on held-out data it has never seen. // "
        "That lesson is why, in my gold prototype, I report spatial cross-validation, not training scores.")
-s += Q("Why EfficientNetB3?",
-       "EfficientNet scales depth, width and image resolution together, // so it gives good accuracy for its size. // B3 was a balance "
-       "between accuracy and speed for a mobile-friendly app, // and transfer learning from ImageNet helped with a limited dataset.")
-s += Q("What is FastAPI and why use it?",
-       "A Python web framework for building APIs. // It is fast, supports asynchronous requests, and checks input data automatically. "
-       "// It let the app send an image or voice clip and get the models’ results back.")
+s += Q('Why EfficientNetB3?', 'EfficientNet is a family of image networks that are accurate for their size. // B3 gave a good balance between accuracy and speed for an app, // and starting from a network already trained on many images helped with our limited data.')
+s += Q('What is FastAPI and why use it?', 'FastAPI is a Python tool for building a web server. // It is fast and checks the incoming data automatically, // so the app could send an image or a voice clip and get the result back.')
 s += Q("What did you learn that applies to Sun Valley?",
        "How to join several models and data types into one decision-support tool for non-experts — // which is what your targeting system "
        "does for geologists and investors.")
@@ -764,45 +623,58 @@ s += section(17, "Gold project — our prototype: the full presentation",
              "About 8–10 minutes. Read straight through if they let you. Stop after each block and check: “Shall I continue?”")
 s.append(CUE("Optional: share gold-exploration.streamlit.app (Map tab) while you speak."))
 s.append(P("1. The idea", "h3"))
-s.append(SAY("To prepare, I built a working prototype of your workflow. // A gold system leaves a footprint much larger than the "
-             "orebody. // Hot water rises along faults, // it changes the rocks — adding potassium and destroying magnetite — // and some "
-             "gold, arsenic and antimony leak into the soil. // My system looks for these clues and ranks the land."))
+s.append(SAY("To prepare for this interview, I built a working prototype of your system. // The idea is simple: // a gold deposit leaves "
+             "clues around it that are much bigger than the gold itself. // Hot water that carried the gold rose along faults — breaks in the "
+             "rock. // On its way it changed the rocks: it added potassium and destroyed magnetite, the magnetic mineral. // And small amounts "
+             "of gold, arsenic and antimony leaked up into the soil. // My system looks for all these clues together and ranks the land from "
+             "most promising to least promising."))
 s.append(P("2. The data", "h3"))
-s.append(SAY("Your data room is internal, so I generated a realistic synthetic district: // thirty by thirty kilometres, in UTM zone 16 "
-             "North, the Nicaragua projection. // It has your six layers: // magnetics, radiometrics, soil geochemistry, faults, historical "
-             "workings, and drill holes for checking only. // I placed thirty deposits; ten are blind — deep, with almost no soil signal "
-             "and no workings — // and they are never used anywhere, so they are a fair test. // I also added real problems: duplicates, "
-             "mixed units, values below detection, one campaign in latitude–longitude, a survey gap, and biased soil sampling."))
-s.append(P("3. Clean and grid", "h3"))
-s.append(SAY("GeoClean removed 88 duplicates, // converted 7,833 gold values from ppb to ppm, // reprojected 1,008 samples into UTM, // "
-             "and replaced values below detection — about nineteen percent of gold — with half the detection limit, with a flag. // Then I "
-             "cut the licence into 250-metre squares: 14,400 squares. // Positive labels are squares near old workings — 65 squares. // "
-             "Negatives are random squares more than 2 km away, ten per positive."))
-s.append(P("4. Features", "h3"))
-s.append(SAY("Each square gets 23 numbers. // Pathway: distance to faults and fault intersections, and their density. // Trap: rock type "
-             "and favourability. // Alteration — my geophysics part: // RTP, a magnetic residual, the tilt derivative after 200 metres of "
-             "upward continuation, // potassium, thorium, K over Th, and potassium above the normal for each rock. // Leakage: gold, arsenic "
-             "and antimony z-scores, a PCA pathfinder factor, and a coverage flag."))
-s.append(P("5. Three models", "h3"))
-s.append(SAY("One: machine learning — I compared logistic regression, Random Forest, ExtraTrees and LightGBM, // with twenty bootstrap "
-             "models for uncertainty and SHAP for explanations. // Two: fuzzy logic — each clue becomes zero to one, // combined with the "
-             "fuzzy gamma operator, gamma 0.85. // No soil samples means 0.5, unknown, not zero. // Three: analogue similarity — each square "
-             "compared with five deposit-type models in a small Library."))
-s.append(P("6. Honest validation", "h3"))
-s.append(SAY("With a random split, ExtraTrees scored 0.993 — almost perfect. // With spatial blocks of five kilometres, it scored 0.939. // "
-             "The difference is because neighbouring squares are almost identical. // The fuzzy and analogue models scored 0.924 each without "
-             "any training. // Nine of ten blind deposits fell in the top ten percent of the area. // Hide-and-rediscover found about two of "
-             "three hidden districts. // And good drill holes scored around the 97th percentile, poor ones around the 58th."))
-s.append(P("7. Combine and targets", "h3"))
-s.append(SAY("The three scores are turned into percentile ranks and averaged, weighted by validation skill — about one third each. // "
-             "Confidence is their agreement plus ML certainty. // The top three percent of the area becomes fifteen targets — eight "
-             "brownfield, seven greenfield — // each with location, drill direction from the nearest fault, depth window, evidence, analogues "
-             "and red flags. // Target 5, for example, is greenfield and blind: strong potassium alteration near a fault but little soil "
-             "gold, // so drill towards 37 degrees at minus 55, 150 to 400 metres."))
-s.append(P("8. Limits and close", "h3"))
-s.append(SAY("The limits: synthetic data, labels biased to easy deposits, uneven soils, a 2D model, a small Library. // On your real data "
-             "I would start by understanding the data room with your geologists. // That is the whole workflow — happy to show the app or go "
-             "deeper into any part."))
+s.append(SAY("Your Nicaragua data is private, so I created a realistic practice area — a synthetic district — // thirty by thirty kilometres, "
+             "using the same map coordinates as Nicaragua. // It has the same six layers as your project: // magnetic data, potassium and "
+             "thorium data, soil chemistry, faults, old mine workings, and drill holes, which I use only for checking. // I placed thirty "
+             "hidden gold deposits. // Ten of them are ‘blind’ — deep, with almost no sign in the soil and no old workings — // and the system "
+             "never sees them, so they are a fair test. // I also added real-world problems on purpose: // repeated samples, gold in two "
+             "different units, values too small for the lab to measure, one survey recorded in latitude and longitude, a gap in the magnetic "
+             "survey, and soil samples taken mostly near known workings."))
+s.append(P("3. Cleaning and the grid", "h3"))
+s.append(SAY("The cleaning step fixed those problems: // it removed 88 repeated samples, // converted 7,833 gold values to the same unit, // "
+             "moved 1,008 samples into the right coordinates, // and for values too small to measure — about one in five gold values — it used "
+             "half of the lab’s limit and marked them. // Then I divided the area into small squares of 250 by 250 metres — 14,400 squares. // "
+             "Squares near old workings are the ‘yes, gold’ examples — 65 squares. // For ‘no’ examples I took random squares more than two "
+             "kilometres from any working."))
+s.append(P("4. The clues for each square", "h3"))
+s.append(SAY("For every square the system measures 23 clues, in four groups. // <b>Pathway</b> — how close it is to a fault or a place where "
+             "two faults cross. // <b>Trap</b> — what kind of rock it is, and how good that rock is for holding gold. // <b>Alteration</b> — "
+             "this is my geophysics part: // the magnetic map, a local magnetic low, the tilt of the magnetic field, // potassium, thorium, and "
+             "potassium compared with thorium. // <b>Leakage</b> — gold, arsenic and antimony in the soil, // and a flag that says whether "
+             "the square has soil samples at all."))
+s.append(P("5. Three ways of scoring", "h3"))
+s.append(SAY("Three independent methods give each square a score. // <b>One — machine learning.</b> // It learns from the 65 squares with "
+             "old workings. // I compared four models and the best was ExtraTrees — many decision trees voting together. // I also measured "
+             "how sure the model is, // and used a method called SHAP to explain which clues raised each score. // <b>Two — fuzzy logic.</b> // "
+             "It follows a geologist’s rules: each clue gets a value from zero to one — // for example, the closer to a fault, the higher — // and "
+             "the four clue groups are combined. // It needs no training at all. // Where there are no soil samples, the leakage clue is set to "
+             "‘unknown’, not ‘no gold’. // <b>Three — comparison with known deposits.</b> // Each square is compared with the typical clue "
+             "pattern of five types of gold deposits, // and scored by how much it looks like the Nicaragua type."))
+s.append(P("6. Honest testing", "h3"))
+s.append(SAY("Testing is the part I learned the most from. // If I test the model by picking test squares at random, it scores 0.993 out of "
+             "one — almost perfect. // But neighbouring squares are almost the same, so that test is like seeing the exam answers. // When I "
+             "hide whole five-kilometre blocks and test on them, it scores 0.939 — the honest number. // The fuzzy and comparison methods scored "
+             "0.924 each without any training. // Nine of the ten blind deposits fell in the best ten percent of the area. // When I hid one "
+             "district of workings at a time, the model found about two out of three again. // And good drill holes ranked far higher than "
+             "poor ones."))
+s.append(P("7. Combining and the targets", "h3"))
+s.append(SAY("The three scores are put on the same zero-to-one scale and averaged — // each method counts about one third, based on how well "
+             "it tested. // Confidence is high when the three methods agree. // The best three percent of the area becomes fifteen drill targets "
+             "— // eight near old workings and seven on new ground. // Each target tells you where to drill, // which direction, from the "
+             "nearest fault, // how deep, // why it scored high, // which known deposits it looks like, // and any warnings. // For example, "
+             "Target 5 is on new ground: the rock is altered and close to a fault, but there is little gold in the soil, // so it may be a hidden "
+             "deposit — drill towards 37 degrees, sloping down at 55 degrees, to 150 to 400 metres deep."))
+s.append(P("8. Limits and closing", "h3"))
+s.append(SAY("To be honest about the limits: // the data is synthetic, // the old workings favour easy, visible deposits, // soil sampling "
+             "is uneven, // depth is estimated by simple rules, // and my library of deposit types is small. // On your real data, I would start "
+             "by understanding the data with your geologists. // That is the whole system — I am happy to show the app or explain any part in "
+             "more detail."))
 
 # ================================================================== PART 18
 s += section(18, "Gold project — live demo script", "Share only the browser tab. 5 minutes.")
@@ -1099,7 +971,7 @@ s.append(table([
     ["Topic", "Remember"],
     ["You", "4th-year BS–MS Exploration Geophysics, IIT KGP · field: seismic, MASW, GM counter, SP, resistivity/VES · Odisha mapping"],
     ["Andaman", "WGM2012 + GEBCO · UTM · basement ≈ 2.5 km · Moho ≈ 25 km · HGM, tilt, shape index · 2D weighted compact inversion (MATLAB)"],
-    ["Payakaraopeta", "Free-air & Bouguer · 3rd-order polynomial regional · IGRF · Hilbert transform · RTP"],
+    ["Gravity & magnetic", "Payakaraopeta gravity: free-air & Bouguer, 3rd-order polynomial regional · magnetic: IGRF, Hilbert transform, RTP"],
     ["ML / DL", "SEG 2016 lithofacies: 4,149 samples, 9 wells, 4 models, macro-F1 · F3 seismic facies CNN · SIH EfficientNetB3 + FastAPI"],
     ["Company", "Global mining investor, exploration → refining · Americas, Europe, Asia"],
     ["Project", "MPM system · 2 databases (Library, Project Data) · 3 engines (fuzzy, analogue, ML) · 6 layers · 8 steps"],
