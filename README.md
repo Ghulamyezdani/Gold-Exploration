@@ -69,7 +69,7 @@ and click **Runtime -> Run all**.
 git clone https://github.com/Ghulamyezdani/Gold-Exploration.git
 cd Gold-Exploration
 git checkout claude/peaceful-planck-92xisz
-conda env create -f environment.yml
+conda env create -f conda-environment.yml
 conda activate igets
 python -m pytest -q
 python -m igets.pipeline --config config/demo.yaml
