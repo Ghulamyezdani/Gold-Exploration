@@ -1,6 +1,7 @@
 """IGETS explorer.  Run:  streamlit run app/streamlit_app.py
-(run the pipeline first:  python -m igets.pipeline --config config/demo.yaml)"""
+If no results exist yet (e.g. on Streamlit Community Cloud), the app runs the pipeline itself once."""
 import json
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -8,12 +9,22 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-OUT = Path(__file__).resolve().parents[1] / "outputs" / "demo"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))  # works without 'pip install -e .' (needed online)
+OUT = ROOT / "outputs" / "demo"
 st.set_page_config(page_title="IGETS - Gold Targeting", layout="wide")
 
-if not (OUT / "metrics.json").exists():
-    st.error("No results yet. Run:  python -m igets.pipeline --config config/demo.yaml")
-    st.stop()
+
+@st.cache_resource(show_spinner=False)
+def ensure_results():
+    if not (OUT / "metrics.json").exists():
+        from igets.pipeline import run
+        run("config/demo.yaml", root=str(ROOT), synthetic=True, quick=True)
+    return True
+
+
+with st.spinner("First start: generating the district and running all models (about 1 minute)..."):
+    ensure_results()
 
 metrics = json.load(open(OUT / "metrics.json"))
 targets = pd.read_csv(OUT / "targets.csv")

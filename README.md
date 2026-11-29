@@ -46,6 +46,19 @@ written **explanation**.
 
 Figures are written to `outputs/demo/figures/`.
 
+## Run it online for free (no installation)
+
+**Option A: Streamlit Community Cloud** (a shareable web link)
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. Click **Create app**, then **Deploy a public app from GitHub**.
+3. Repository `Ghulamyezdani/Gold-Exploration`, branch `claude/peaceful-planck-92xisz`, main file `app/streamlit_app.py`.
+4. Click **Deploy**. The first start installs libraries (a few minutes), then runs the pipeline once (about 1 minute).
+
+**Option B: Google Colab** (notebook in the browser)
+Open https://colab.research.google.com, then **File -> Open notebook -> GitHub**, paste
+`https://github.com/Ghulamyezdani/Gold-Exploration/blob/claude/peaceful-planck-92xisz/notebooks/IGETS_colab.ipynb`
+and click **Runtime -> Run all**.
+
 ## Run it on Windows (about 15 minutes)
 
 1. Install **Miniforge**: https://github.com/conda-forge/miniforge (Windows x86_64 installer, default options).
