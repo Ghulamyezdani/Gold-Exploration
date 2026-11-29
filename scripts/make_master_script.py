@@ -128,10 +128,10 @@ def cover(c, doc):
     c.setFont("DV", 13)
     c.drawString(20 * mm, A4[1] - 80 * mm, "Integrated Gold Exploration Targeting System")
     c.setFont("DV", 11); c.setFillColor(colors.HexColor("#C9D3E6"))
-    c.drawString(20 * mm, A4[1] - 92 * mm, "From entering the room to leaving it · every CV line · every cross-question")
+    c.drawString(20 * mm, A4[1] - 92 * mm, "Organised by your CV and our gold-targeting project · every cross-question")
     c.drawString(20 * mm, A4[1] - 100 * mm, "Md Ghulam Yezdani · BS–MS Exploration Geophysics · IIT Kharagpur")
     c.setFillColor(colors.HexColor("#777")); c.setFont("DV", 7.5)
-    c.drawString(18 * mm, 10 * mm, "Green = say it · Blue = if they push further · Amber = check your real facts first")
+    c.drawString(18 * mm, 10 * mm, "Green = say it · Blue = if they push further · Brown = action")
     c.restoreState()
 
 
@@ -141,7 +141,7 @@ def later(c, doc):
     c.line(18 * mm, A4[1] - 12 * mm, A4[0] - 18 * mm, A4[1] - 12 * mm)
     c.setFont("DV", 7.5); c.setFillColor(colors.HexColor("#777"))
     c.drawString(18 * mm, A4[1] - 10 * mm, "Complete Interview Script · Sun Valley · Integrated Gold Exploration Targeting System")
-    c.drawString(18 * mm, 10 * mm, "Green = say it · Blue = if they push further · Amber = check your facts")
+    c.drawString(18 * mm, 10 * mm, "Green = say it · Blue = if they push further · Brown = action")
     c.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Page {doc.page}")
     c.restoreState()
 
@@ -154,7 +154,6 @@ s.append(table([
     ["Box", "Meaning", "What you do"],
     ["<font color='#2E7D32'><b>Green</b></font>", "Your answer", "Say it as written. Slow down at every <font color='#C2912E'><b>/</b></font> and look at the interviewer."],
     ["<font color='#3B5BA5'><b>Blue</b></font>", "Deeper answer", "Use only if they ask “why?”, “how?”, “explain more”."],
-    ["<font color='#B7791F'><b>Amber</b></font>", "Check first", "A fact only you know (a number, a name). Fill it in tonight with a pen."],
     ["<font color='#8A5A00'><b>▶ Brown</b></font>", "Action / tip", "Do it, don’t read it aloud."],
 ], [22 * mm, 30 * mm, W - 52 * mm]))
 s.append(Spacer(1, 4 * mm))
@@ -168,64 +167,45 @@ s.append(P("CONTENTS", "part"))
 s.append(P("What is inside", "h1"))
 s.append(table([
     ["Part", "Title", "When you need it"],
-    ["0", "Fill-in sheet — your real facts", "Tonight, with a pen"],
+    ["", "<b>A. ARRIVAL AND OPENING</b>", ""],
     ["1", "Before the interview", "Tonight and 1 hour before"],
     ["2", "Entering the room (in person / online)", "First 60 seconds"],
     ["3", "Opening and small talk", "First 2 minutes"],
     ["4", "Introduce yourself (1-min and 2-min)", "“Tell us about yourself”"],
     ["5", "Motivation: why geophysics, why ML, why Sun Valley", "Early questions"],
-    ["6", "CV defence A — education, scholarships", "Line-by-line CV questions"],
-    ["7", "CV defence B — geophysical field training", "Seismic, MASW, radiometric, SP, resistivity, VES"],
-    ["8", "CV defence C — geological field training", "Structures, strike/dip, beach profiling"],
-    ["9", "CV defence D — Andaman–Nicobar gravity project", "Very likely, high priority"],
-    ["10", "CV defence E — gravity & magnetic project (Payakaraopeta)", "Corrections, RTP, Hilbert"],
-    ["11", "CV defence F — ML lithofacies project", "SEG 2016, metrics"],
-    ["12", "CV defence G — F3 seismic facies deep learning", "CNN, patches, augmentation"],
-    ["13", "CV defence H — Smart India Hackathon", "EfficientNetB3, FastAPI, LLM"],
-    ["14", "CV defence I — coursework, skills, tools", "“You wrote X on your CV…”"],
-    ["15", "CV defence J — projects in your study guide (if on your CV)", "KrishiSahayak, invoice extractor, …"],
-    ["16", "The Sun Valley project explained", "“What do you understand about our project?”"],
-    ["17", "Your prototype — the full presentation", "“What have you prepared?” (10 min)"],
+    ["", "<b>B. YOUR CV — IN CV ORDER</b>", ""],
+    ["6", "Education", "CGPA, schools"],
+    ["7", "Training: geophysical field training (West Bengal)", "Seismic, MASW, radiometric, SP, resistivity, VES"],
+    ["8", "Training: geological field training (Odisha)", "Structures, strike/dip, beach profiling"],
+    ["9", "Project 1: ML lithofacies classification", "SEG 2016, macro F1"],
+    ["10", "Project 2: F3 seismic facies (deep learning)", "CNN, patches, augmentation"],
+    ["11", "Project 3: Andaman–Nicobar subduction zone", "Spectral depth, tilt, inversion"],
+    ["12", "Project 4: gravity and magnetic anomalies (Payakaraopeta)", "Bouguer, IGRF, Hilbert, RTP"],
+    ["13", "Competition: Smart India Hackathon", "EfficientNetB3, FastAPI, LLM"],
+    ["14", "Coursework, skills and tools", "“You wrote X on your CV…”"],
+    ["15", "Awards and achievements", "Reliance Foundation, MPSFER"],
+    ["", "<b>C. THE GOLD EXPLORATION PROJECT (WHAT WE BUILT)</b>", ""],
+    ["16", "The Sun Valley system explained", "“What do you understand about our project?”"],
+    ["17", "Our prototype — the full presentation", "“What have you prepared?”"],
     ["18", "Live demo script", "“Can you show us?”"],
-    ["19", "Project cross-questions", "Follow-ups on the system and your results"],
+    ["19", "Cross-questions on the project and results", "Follow-ups"],
     ["20", "Technical questions — geology", "Deposits, alteration, structures"],
     ["21", "Technical questions — geophysics", "Gravity, magnetics, radiometrics, electrical"],
-    ["22", "Technical questions — ML, GIS, LLM", "Algorithms, validation, data"],
+    ["22", "Technical questions — ML, GIS, LLMs", "Algorithms, validation, data"],
     ["23", "Scenario questions", "“What would you do if…”"],
+    ["", "<b>D. HR AND CLOSING</b>", ""],
     ["24", "HR and behavioural questions", "Strengths, weakness, teamwork, CGPA"],
     ["25", "Your questions to them", "“Any questions for us?”"],
-    ["26", "Closing and leaving the room + thank-you email", "Last minute and after"],
+    ["26", "Closing, leaving the room, thank-you email", "Last minute and after"],
     ["27", "One-page memory card", "Keep open during the interview"],
 ], [12 * mm, 95 * mm, W - 107 * mm]))
-
-# ================================================================== PART 0
-s += section(0, "Fill-in sheet — your real facts",
-             "Write the answers on this page with a pen tonight. Interviewers ask exactly these details.")
-s.append(table([
-    ["#", "Fact to confirm", "Your answer"],
-    ["1", "Andaman–Nicobar Moho depth: CV says ≈ 25 km; an old slide showed ≈ 40 km. Which is your final result?", "______ km"],
-    ["2", "Andaman basement depth (CV: ≈ 2.5 km) — confirm", "______ km"],
-    ["3", "Andaman: did you use WGM2012 Bouguer or free-air anomaly? Grid size?", "____________"],
-    ["4", "Lithofacies: names of your 4 ML models (e.g. SVM, Random Forest, XGBoost, KNN?) and best macro-F1", "____________"],
-    ["5", "Lithofacies: how did you split train/test (random, or by well)?", "____________"],
-    ["6", "F3 seismic: which CNN (U-Net? simple CNN? patch classifier?), patch size, best metric", "____________"],
-    ["7", "SIH: validation/test accuracy (CV shows 95.85% <i>training</i>); which 3 languages; your exact role", "____________"],
-    ["8", "Payakaraopeta: number of stations / data source; density used for Bouguer (2.67 g/cc?)", "____________"],
-    ["9", "Field training: which array for resistivity profiling (Wenner?) and VES (Schlumberger?)", "____________"],
-    ["10", "MPSFER Scholarship — full name and what it is for", "____________"],
-    ["11", "Did Sun Valley receive a <b>longer</b> CV (with KrishiSahayak, invoice extractor, RLHF, etc.)? If yes, read Part 15 carefully", "Yes / No"],
-    ["12", "Your earliest start date and weekly availability", "____________"],
-], [8 * mm, W - 8 * mm - 40 * mm, 40 * mm]))
-s.append(P("Why this matters: a wrong number is worse than “let me check — I believe it was around …”. If you are not sure "
-           "during the interview, say: <b>“I would like to double-check the exact figure, but it was approximately …”</b>",
-           "body"))
 
 # ================================================================== PART 1
 s += section(1, "Before the interview")
 s.append(P("The night before", "h2"))
 s += bullets([
     "Read Parts 4, 5, 16 and 17 aloud — these are 80% of a first interview.",
-    "Fill in Part 0. Print or keep this PDF open on a second screen / tablet.",
+    "Print or keep this PDF open on a second screen / tablet.",
     "Charge laptop and phone. Test camera, microphone and internet. Close all other tabs and notifications.",
     "Keep ready: CV (printed if in person), a pen, a notebook, water.",
     "Sleep at a normal time. Tired = slow answers.",
@@ -277,7 +257,6 @@ s += Q("How are you?",
 s += Q("Did you find the place easily? / Is your connection okay?",
        "Yes, thank you, // everything is fine.")
 s += Q("Shall we begin?", "Yes, please.")
-s += Q("Where are you joining from?", "I am joining from [city / IIT Kharagpur campus].")
 s += Q("How has your day been?", "Good, thank you. // I spent the morning revising my project, so I am ready.")
 
 # ================================================================== PART 4
@@ -347,34 +326,23 @@ s += Q("What do you expect to learn here?",
        "is validated so that people can trust it.")
 
 # ================================================================== PART 6
-s += section(6, "CV defence A — education and awards")
+s += section(6, "CV — Education")
 s += Q("Your CGPA is 6.81. Why is it not higher?",
        "My CGPA does not fully show my practical abilities. // I have spent a lot of time on applied work — // field training, "
        "geophysical processing, inversion and machine-learning projects — // and this prototype is an example of what I can build. "
-       "// I am working to improve my grades, // but I am confident in the skills this role needs.",
-       "In some early semesters I did not balance coursework and projects well. // I have learned to plan better, // and my "
-       "project work shows steady growth.")
+       "// I am working to improve my grades, // but I am confident in the skills this role needs.")
 s += Q("Which subjects were your favourite / strongest?",
        "Gravity and magnetic methods, // geophysical inversion, // signal processing, // and machine learning. // They connect "
        "directly — for example, the Fourier transform is used both in signal processing and in potential-field filtering.")
 s += Q("You studied in Aligarh and then in Karnataka. Why?",
        "I did my secondary schooling at STS School, AMU, in Aligarh, // and then moved to Karnataka for higher secondary at HKBK PU "
-       "College. // It taught me to adapt to new places and people.",
-       verify="Give your real reason for moving (family, coaching, etc.) in one simple sentence.")
-s += Q("Tell us about the Reliance Foundation Scholarship.",
-       "In 2023, I was awarded the Reliance Foundation Scholarship for undergraduates. // It is merit-based, // and I was selected "
-       "from more than 58,000 applicants nationwide, // based on academic performance and an aptitude test.",
-       verify="Confirm the selection steps you went through (test / interview / essay).")
-s += Q("What is the MPSFER Scholarship?",
-       "It is a merit-based scholarship I received in 2025, // after being placed among the top 25 eligible candidates at the "
-       "interview stage nationwide.",
-       verify="Write the full name of MPSFER and what it supports in Part 0. Do not guess the expansion in the interview.")
+       "College. // It taught me to adapt to new places and people.")
 s += Q("Your CV says “self-declared, CDC could not verify”. What does that mean?",
        "That is a standard note on our institute’s CV format. // It means the content is written by the student; // I can provide "
        "certificates or project reports for anything on it.")
 
 # ================================================================== PART 7
-s += section(7, "CV defence B — geophysical field training",
+s += section(7, "CV — Training: geophysical field training",
              "CV: Geophysical Field Training, West Bengal, Nov–Dec 2025 (Prof. P. S. Gupta, Prof. Dip Singh, Prof. S. P. Sharma).")
 s += Q("Tell us about your geophysical field training.",
        "In November–December 2025 we had field training in West Bengal. // In the seismic part, we did 2D seismic refraction and "
@@ -398,8 +366,7 @@ s += Q("What does Rayfract do?",
        "first-arrival times // and improves it step by step until the calculated times match the picked times.")
 s += Q("What did you personally do in the seismic survey?",
        "I helped lay out the geophones and cables, // took part in generating the source and recording shots, // and then picked "
-       "first arrivals and built the velocity model in the software.",
-       verify="Adjust to exactly what you did yourself vs. what the group did.")
+       "first arrivals and built the velocity model in the software.")
 s.append(P("MASW", "h3"))
 s += Q("What is MASW?",
        "Multichannel Analysis of Surface Waves. // Surface waves — mainly Rayleigh waves — travel at different speeds at different "
@@ -411,8 +378,7 @@ s += Q("Difference between refraction and MASW?",
        "Refraction uses first-arrival body waves and mainly gives P-wave velocity and layer depths. // MASW uses surface waves and "
        "gives shear-wave velocity profiles, // and it works even when a slow layer lies under a fast one.")
 s += Q("What is SoilSpy?", "It is the system and software we used for MASW acquisition and processing — // recording the surface "
-       "waves and producing the dispersion curves and Vs profile.",
-       verify="Confirm what exactly you did in SoilSpy (acquisition, dispersion picking, inversion).")
+       "waves and producing the dispersion curves and Vs profile.")
 s.append(P("Radiometric survey", "h3"))
 s += Q("How did you do radiometric profiling?",
        "We used a GM counter — a Geiger–Müller counter — // and took readings at regular stations along a profile, // counting "
@@ -450,8 +416,7 @@ s += Q("What is VES and how is it different from profiling?",
        "// it gives resistivity changing with depth at one point. // Profiling keeps the spacing fixed and moves along a line — // it "
        "shows lateral changes.",
        "VES is usually done with the Schlumberger array, // profiling often with Wenner. // The VES curve is interpreted as layers "
-       "with resistivity and thickness, // by curve matching or inversion.",
-       verify="Confirm which arrays you used and how you interpreted the VES curve (software / curve matching).")
+       "with resistivity and thickness, // by curve matching or inversion.")
 s += Q("What is an ABEM Terrameter?",
        "It is a resistivity instrument — // it sends current into the ground and measures voltage, // and calculates resistance, "
        "which we convert to apparent resistivity.")
@@ -464,7 +429,7 @@ s += Q("Which field method was hardest and why?",
        "depth. // It taught me to check data quality before interpreting.")
 
 # ================================================================== PART 8
-s += section(8, "CV defence C — geological field training",
+s += section(8, "CV — Training: geological field training",
              "CV: Geological Field Training, Odisha, Dec 2024 — dykes, folds, faults, contacts, strike & dip, beach profiling at "
              "Bangriposi and Dagara Beach, coastal and fluvial processes.")
 s += Q("Tell us about your geological field training.",
@@ -492,8 +457,7 @@ s += Q("Anticline vs syncline?",
        "An anticline arches upward, with older rocks in the core. // A syncline folds downward, with younger rocks in the core.")
 s += Q("What is beach profiling?",
        "Measuring the shape of the beach along a line from the land to the water — // height against distance — // to see how the beach "
-       "changes with erosion and deposition.",
-       verify="Recall how you measured it (tape, levelling staff, auto-level?) and what you observed at Dagara Beach.")
+       "changes with erosion and deposition.")
 s += Q("What is a paleochannel?",
        "An old river channel that has been abandoned and filled with sediment. // It can be seen from landforms or sediment types, "
        "// and it can matter for groundwater or placer deposits.")
@@ -506,15 +470,68 @@ s += Q("Did you see any mineralisation or gold-bearing veins?",
        "recognising and measuring structures — are the same ones used to map veins.")
 
 # ================================================================== PART 9
-s += section(9, "CV defence D — Andaman–Nicobar gravity project (MATLAB)",
+s += section(9, "CV — Project 1: ML lithofacies classification (Jun–Jul 2026)",
+             "CV: SEG 2016 dataset, 4,149 well-log samples, 9 wells; preprocessing, feature engineering, normalisation, EDA; 4 ML "
+             "models; accuracy, macro F1, confusion matrix; hyperparameter tuning; feature importance.")
+s += Q("Explain your lithofacies project.",
+       "The task was to predict rock type — lithofacies — from well logs, // so geologists do not have to label every metre by hand. // "
+       "I used the SEG 2016 machine-learning contest dataset: 4,149 samples from 9 wells. // I cleaned and normalised the logs, // did "
+       "exploratory analysis and feature engineering, // and compared four models using accuracy, macro F1 and the confusion matrix. "
+       "// Then I tuned hyperparameters and looked at feature importance.")
+s += Q("What is in the SEG 2016 dataset?",
+       "Wells from the Hugoton and Panoma gas fields in Kansas. // The logs are gamma ray, resistivity, neutron–density porosity "
+       "difference and average, photoelectric effect, // plus a marine/non-marine indicator and relative position. // There are nine "
+       "facies, from sandstones and siltstones to mudstones, wackestones, dolomite, packstones and bafflestone.")
+s += Q("Why macro F1 instead of accuracy?",
+       "The facies are imbalanced — some classes are rare. // Accuracy can look high by predicting common classes well. // Macro F1 "
+       "averages F1 equally over all classes, // so rare facies count as much as common ones.")
+s += Q("What does the confusion matrix show?",
+       "Which classes are mixed up. // In this dataset, most mistakes are between neighbouring facies — // like a fine siltstone vs a "
+       "coarse siltstone — // which is geologically understandable.")
+s += Q("How did you split training and testing?",
+       "Samples from the same well are very similar, // so the strict way to test is to hold out whole wells — // a model must "
+       "work on a new well. // That is exactly the same idea as spatial cross-validation in your gold project.")
+s += Q("How did you handle missing values?",
+       "In this dataset, some wells do not have the photoelectric log. // The sensible options are to leave those rows out of training, "
+       "// or to predict PE from the other logs. // I would never fill with zero, because zero is a real value.")
+s += Q("Which features were most important?",
+       "In this dataset, the photoelectric effect, the marine/non-marine indicator and gamma ray carry the most information, // which "
+       "makes geological sense, because they separate carbonates from clastic rocks and shaly from clean rocks.")
+s += Q("How does this relate to Sun Valley?",
+       "Same structure of problem: // labelled examples, geophysical features, class imbalance, // and the need to validate on data the "
+       "model has not seen. // Wells there are like spatial blocks here.")
+
+# ================================================================== PART 10
+s += section(10, "CV — Project 2: F3 Netherlands seismic facies (Jul 2026)",
+             "CV: F3 dataset; normalisation, patch extraction, augmentation; CNN models; metrics; tuning; visualisation.")
+s += Q("Explain your seismic facies project.",
+       "The goal was to classify seismic facies automatically in a 3D seismic volume. // I used the F3 block from the Dutch North Sea. "
+       "// I normalised the amplitudes, // cut the sections into small patches, // used augmentation like flipping and small shifts, // "
+       "trained and compared CNN models, // tuned them, and visualised the predicted facies on sections.")
+s += Q("What are the facies in F3?",
+       "The public benchmark has six classes: // Upper, Middle and Lower North Sea groups, // Rijnland and Chalk, // Scruff, // and "
+       "Zechstein.")
+s += Q("Why patches?",
+       "A full section is too large for the network and there are few labelled volumes. // Patches give many training examples, // and "
+       "each patch is labelled by its centre pixel or as a whole.")
+s += Q("What is the main risk in splitting F3 data?",
+       "Leakage: // neighbouring inlines are almost identical. // If training and test patches come from adjacent lines, the score is too "
+       "high. // The test region must be separate — // the same lesson as spatial cross-validation.")
+s += Q("What is a CNN, simply?",
+       "A neural network that slides small filters over an image // to detect edges, textures and shapes, // and combines them in deeper "
+       "layers to recognise patterns — here, seismic reflection patterns.")
+s += Q("Which metrics did you use?",
+       "Standard segmentation metrics — // pixel accuracy, class accuracy and mean intersection-over-union, // because some facies are "
+       "thin and rare, so overall accuracy alone is not enough.")
+
+# ================================================================== PART 11
+s += section(11, "CV — Project 3: Andaman–Nicobar subduction zone (MATLAB)",
              "CV: WGM2012 gravity + GEBCO bathymetry, UTM mapping; basement ≈ 2.5 km, Moho ≈ 25 km by spectral analysis, upward "
              "continuation, power spectrum; HGM, Tilt Angle, Shape Index; 2D weighted compact gravity inversion; slab geometry.")
-s.append(VER("Your final Moho depth (25 km on CV vs ≈ 40 km on an old slide). Quote only the number you can defend. "
-             "The Central Anatolia paper is only your <i>method</i> reference — never quote its depths as your results."))
 s += Q("Explain your Andaman–Nicobar project.",
        "The goal was to understand the crust and subduction structure of the Andaman–Nicobar region using gravity. // I used "
        "WGM2012 gravity data and GEBCO bathymetry, // projected them to UTM so distances are in metres. // I estimated depths with "
-       "the power spectrum — // about 2.5 kilometres for the basement and about [25] kilometres for the Moho. // I used upward "
+       "the power spectrum — // about 2.5 kilometres for the basement and about 25 kilometres for the Moho. // I used upward "
        "continuation to separate regional and local signals, // and horizontal gradient, tilt angle and shape index to map faults "
        "and structural boundaries. // Finally I wrote a 2D weighted compact gravity inversion in MATLAB // to reconstruct the "
        "density structure and see the slab geometry.")
@@ -524,8 +541,7 @@ s += Q("What is the tectonic setting there?",
        "earthquake happened there.")
 s += Q("What is WGM2012?",
        "The World Gravity Map 2012, from the Bureau Gravimétrique International. // It is a global gravity grid — // free-air, "
-       "Bouguer and isostatic anomalies — // built from a global gravity model and terrain data, // at about 2 arc-minute resolution.",
-       verify="Which anomaly you used (Bouguer is usual for crustal structure).")
+       "Bouguer and isostatic anomalies — // built from a global gravity model and terrain data, // at about 2 arc-minute resolution.")
 s += Q("Why GEBCO bathymetry?",
        "GEBCO is a global grid of sea-floor depth. // Offshore, the water layer strongly affects gravity, // so bathymetry helps "
        "interpret anomalies and see features like the trench.")
@@ -562,9 +578,9 @@ s += Q("What is weighted compact inversion?",
        "Without depth weighting, gravity inversion puts the mass too shallow, // because gravity kernels decay with depth. // I tuned the "
        "weights and stopped iterating when the fit to the data was good enough, // and checked that the model made geological sense.")
 s += Q("What did you find?",
-       "Basement at about 2.5 kilometres, // Moho at about [25] kilometres, // the main fault and boundary trends from HGM and tilt, // "
-       "and a dense slab dipping beneath the arc in the inversion section.",
-       verify="Use your final figures and one sentence describing your slab result.")
+       "Basement at about 2.5 kilometres, // Moho at about 25 kilometres. // HGM, tilt angle and shape index delineated the tectonic "
+       "lineaments — the faults and major structural discontinuities. // And the 2D weighted compact inversion reconstructed the "
+       "subsurface density and resolved the slab geometry.")
 s += Q("What are the limitations of your project?",
        "Gravity inversion is non-unique; // spectral depths are averages; // and I had no seismic or well data to constrain the model. "
        "// With more time, I would use seismic or receiver-function depths as constraints.")
@@ -573,8 +589,8 @@ s += Q("How is this relevant to gold exploration?",
        "map faults, depth estimation and inversion. // In your system, the same filters — upward continuation and tilt — are used on "
        "the magnetic data, // and fault mapping feeds the pathway features.")
 
-# ================================================================== PART 10
-s += section(10, "CV defence E — gravity and magnetic project (Payakaraopeta)",
+# ================================================================== PART 12
+s += section(12, "CV — Project 4: gravity and magnetic anomalies (Payakaraopeta)",
              "CV: free-air and Bouguer anomalies; 3rd-order polynomial regional–residual; IGRF correction; Hilbert transform; RTP maps.")
 s += Q("Explain this project.",
        "We processed gravity data from Payakaraopeta in Andhra Pradesh. // I calculated free-air and Bouguer anomalies, // then fitted a "
@@ -607,78 +623,17 @@ s += Q("What is RTP and why use it?",
        "It assumes induced magnetisation in the present field direction; // remanent magnetisation breaks that. // At low magnetic "
        "latitudes, like Central America, RTP becomes unstable, // so the analytic signal or tilt are safer.")
 
-# ================================================================== PART 11
-s += section(11, "CV defence F — ML lithofacies classification (Jun–Jul 2026)",
-             "CV: SEG 2016 dataset, 4,149 well-log samples, 9 wells; preprocessing, feature engineering, normalisation, EDA; 4 ML "
-             "models; accuracy, macro F1, confusion matrix; hyperparameter tuning; feature importance.")
-s.append(VER("The names of your 4 models, your best macro-F1, and how you split train/test. Fill Part 0, items 4–5."))
-s += Q("Explain your lithofacies project.",
-       "The task was to predict rock type — lithofacies — from well logs, // so geologists do not have to label every metre by hand. // "
-       "I used the SEG 2016 machine-learning contest dataset: 4,149 samples from 9 wells. // I cleaned and normalised the logs, // did "
-       "exploratory analysis and feature engineering, // and compared four models using accuracy, macro F1 and the confusion matrix. "
-       "// Then I tuned hyperparameters and looked at feature importance.")
-s += Q("What is in the SEG 2016 dataset?",
-       "Wells from the Hugoton and Panoma gas fields in Kansas. // The logs are gamma ray, resistivity, neutron–density porosity "
-       "difference and average, photoelectric effect, // plus a marine/non-marine indicator and relative position. // There are nine "
-       "facies, from sandstones and siltstones to mudstones, wackestones, dolomite, packstones and bafflestone.")
-s += Q("Why macro F1 instead of accuracy?",
-       "The facies are imbalanced — some classes are rare. // Accuracy can look high by predicting common classes well. // Macro F1 "
-       "averages F1 equally over all classes, // so rare facies count as much as common ones.")
-s += Q("What does the confusion matrix show?",
-       "Which classes are mixed up. // In this dataset, most mistakes are between neighbouring facies — // like a fine siltstone vs a "
-       "coarse siltstone — // which is geologically understandable.")
-s += Q("How did you split training and testing?",
-       "[Say your real method.] // The honest way is to hold out whole wells, // because samples from the same well are very similar. "
-       "// That is exactly the same idea as spatial cross-validation in your gold project.",
-       verify="If you used a random split, say so, and add: “Now I would hold out whole wells, because random splits leak.”")
-s += Q("How did you handle missing values?",
-       "Some wells were missing the photoelectric log. // [Say your approach — dropping those rows, or predicting PE from other logs.] "
-       "// I would never fill with zero, because zero is a real value.",
-       verify="Your actual treatment of missing PE.")
-s += Q("Which features were most important?",
-       "[Say your result] — // usually photoelectric effect, the marine indicator and gamma ray, // which makes sense because they "
-       "separate carbonates from clastics.",
-       verify="Your real feature-importance ranking.")
-s += Q("How does this relate to Sun Valley?",
-       "Same structure of problem: // labelled examples, geophysical features, class imbalance, // and the need to validate on data the "
-       "model has not seen. // Wells there are like spatial blocks here.")
-
-# ================================================================== PART 12
-s += section(12, "CV defence G — F3 Netherlands seismic facies (deep learning, Jul 2026)",
-             "CV: F3 dataset; normalisation, patch extraction, augmentation; CNN models; metrics; tuning; visualisation.")
-s.append(VER("Your CNN architecture, patch size and best metric (Part 0, item 6)."))
-s += Q("Explain your seismic facies project.",
-       "The goal was to classify seismic facies automatically in a 3D seismic volume. // I used the F3 block from the Dutch North Sea. "
-       "// I normalised the amplitudes, // cut the sections into small patches, // used augmentation like flipping and small shifts, // "
-       "trained and compared CNN models, // tuned them, and visualised the predicted facies on sections.")
-s += Q("What are the facies in F3?",
-       "The public benchmark has six classes: // Upper, Middle and Lower North Sea groups, // Rijnland and Chalk, // Scruff, // and "
-       "Zechstein.")
-s += Q("Why patches?",
-       "A full section is too large for the network and there are few labelled volumes. // Patches give many training examples, // and "
-       "each patch is labelled by its centre pixel or as a whole.")
-s += Q("What is the main risk in splitting F3 data?",
-       "Leakage: // neighbouring inlines are almost identical. // If training and test patches come from adjacent lines, the score is too "
-       "high. // The test region must be separate — // the same lesson as spatial cross-validation.")
-s += Q("What is a CNN, simply?",
-       "A neural network that slides small filters over an image // to detect edges, textures and shapes, // and combines them in deeper "
-       "layers to recognise patterns — here, seismic reflection patterns.")
-s += Q("Which metrics did you use?",
-       "[Say yours] — // pixel accuracy, class accuracy, and often mean intersection-over-union, // because some facies are thin and rare.")
-
 # ================================================================== PART 13
-s += section(13, "CV defence H — Smart India Hackathon (Sep 2025)",
+s += section(13, "CV — Competition: Smart India Hackathon (Sep 2025)",
              "CV: AI-powered Smart Crop Advisory Platform; EfficientNetB3, 95.85% training accuracy; multilingual speech in 3 "
              "languages; FastAPI backend orchestrating 2 AI models, LLM queries and multimodal pipelines.")
-s.append(VER("Your validation/test accuracy, the 3 languages, your exact role. If your longer CV calls this KrishiSahayak with "
-             "LLaMA 3.x, F1 0.85+ and 12% yield uplift, use <b>those</b> exact numbers and be ready to explain how yield uplift was measured."))
 s += Q("Tell us about your hackathon project.",
        "In the Smart India Hackathon we built an AI crop-advisory platform for farmers. // A fine-tuned EfficientNetB3 model detects pests "
        "from crop images, // a speech module lets farmers talk in three languages, // and an LLM gives advice. // I built the FastAPI "
        "backend that connects the two AI models, the LLM queries and the image and voice inputs.")
 s += Q("95.85% is training accuracy. What about validation?",
-       "Good point — training accuracy alone can hide overfitting. // Our validation accuracy was [your number]. // I learned to always "
-       "report the held-out score, // which is why in my gold prototype I report spatial cross-validation, not training scores.")
+       "Good point — training accuracy alone can hide overfitting. // A model must also be checked on held-out data it has never seen. // "
+       "That lesson is why, in my gold prototype, I report spatial cross-validation, not training scores.")
 s += Q("Why EfficientNetB3?",
        "EfficientNet scales depth, width and image resolution together, // so it gives good accuracy for its size. // B3 was a balance "
        "between accuracy and speed for a mobile-friendly app, // and transfer learning from ImageNet helped with a limited dataset.")
@@ -690,7 +645,7 @@ s += Q("What did you learn that applies to Sun Valley?",
        "does for geologists and investors.")
 
 # ================================================================== PART 14
-s += section(14, "CV defence I — coursework, skills and tools",
+s += section(14, "CV — Coursework, skills and tools",
              "Interviewers often point at one word on your CV. One clear sentence each, plus how you used it.")
 s.append(P("Coursework — one-line answers", "h2"))
 s.append(table([
@@ -716,12 +671,10 @@ s += Q("Rate your Python.",
        "built this prototype’s pipeline, tests and app in Python. // I am still improving in large-scale software design.")
 s += Q("What is OpendTect?",
        "Open-source seismic interpretation software. // I used it for viewing seismic volumes, picking horizons and computing attributes, "
-       "// which helped in my F3 work.",
-       verify="Say exactly what you did in OpendTect.")
+       "// which helped in my F3 work.")
 s += Q("What is LangChain?",
        "A Python framework for building LLM applications — // connecting prompts, models, documents and tools. // I used it for the LLM "
-       "part of our hackathon project.",
-       verify="Confirm where you used LangChain.")
+       "part of our hackathon project.")
 s += Q("What is Streamlit?",
        "A Python library to build simple web apps for data. // My gold-targeting prototype’s dashboard is built with Streamlit.")
 s += Q("What is OpenCV / Torchvision?",
@@ -738,39 +691,20 @@ s += Q("Seismic interpretation, reservoir characterisation, velocity modelling �
        "refraction data.")
 
 # ================================================================== PART 15
-s += section(15, "CV defence J — projects in your study guide",
-             "Use this part ONLY if these appear on the CV Sun Valley received. They are not on the ‘Core’ CV you uploaded.")
-s.append(VER("Check which CV they have. Never talk about a project they cannot see on paper unless they ask about your other work."))
-s += Q("Explain KrishiSahayak.",
-       "KrishiSahayak was our smart crop-advisory platform. // It used LLaMA 3.x and vision models // to combine crop images and farmer "
-       "questions into advice. // It reached an F1 score above 0.85, // and in a small pilot we saw about 12 percent yield uplift. // The "
-       "connection to Sun Valley is decision support: // combining several information sources into a clear recommendation.",
-       "The yield number came from [describe the pilot honestly: how many farmers, compared with what]. // I would not claim it as a "
-       "controlled scientific result.",
-       verify="How the 12% uplift and F1 were measured.")
-s += Q("Explain your GoogleNet bean-leaf project.",
-       "I classified bean leaves as healthy or diseased with GoogleNet in PyTorch. // GoogleNet, or Inception v1, runs filters of "
-       "different sizes in parallel, // so it sees small and large patterns at once. // I used transfer learning and augmentation.")
-s += Q("Explain your audio CNN project.",
-       "I converted audio to spectrograms — time against frequency — // and trained a CNN to recognise the reciter. // The geology link is "
-       "weak, but the skills are the same: preprocessing, features, training and evaluation.")
-s += Q("Explain your multilingual invoice extractor.",
-       "I used Gemini Pro Vision to read invoices in different languages // and extract fields like date, amount and vendor into structured "
-       "data. // This is directly relevant to your Global Deposit Library: // turning long technical reports into a structured database. "
-       "// But geological extraction is harder — terms, units and context — so it needs verification against the source.")
-s += Q("What was your RLHF / AI evaluation work?",
-       "I evaluated AI responses for accuracy, relevance, instruction-following and hallucination. // That taught me not to trust LLM "
-       "output blindly — // which matters when extracting facts from NI 43-101 reports.")
-s += Q("What are MLflow, CatBoost, Statsmodels, TensorFlow, Keras, JAX?",
-       "MLflow tracks experiments — parameters, metrics and models — for reproducibility. // CatBoost is gradient boosting that handles "
-       "categorical features well. // Statsmodels is for statistical models and tests. // TensorFlow, Keras and JAX are deep-learning "
-       "frameworks; I mostly use PyTorch.")
-s += Q("What is VAS profiling?",
-       "[Give the exact meaning from your training notes.]",
-       verify="Do not guess what VAS stands for. Your Core CV says Vertical Electrical Sounding — prefer that wording.")
+s += section(15, "CV — Awards and achievements",
+             "CV: Reliance Foundation Scholarship (2023); MPSFER Scholarship (2025).")
+s += Q("Tell us about the Reliance Foundation Scholarship.",
+       "In 2023, I was awarded the Reliance Foundation Scholarship. // I was selected from more than 58,000 applicants nationwide, "
+       "// for academic excellence and aptitude.")
+s += Q("Tell us about the MPSFER Scholarship.",
+       "In 2025 I was awarded the merit-based MPSFER Scholarship, // after securing a place among the top 25 eligible interview "
+       "candidates nationwide.")
+s += Q("What did these scholarships mean to you?",
+       "They showed that consistent effort is recognised, // and they gave me the freedom to focus on learning and projects. // "
+       "I take them as a responsibility to keep performing.")
 
 # ================================================================== PART 16
-s += section(16, "The Sun Valley project explained", "Answer to “What do you understand about our project?”")
+s += section(16, "Gold project — the Sun Valley system explained", "Answer to “What do you understand about our project?”")
 s += Q("What do you understand about our Integrated Gold Exploration Targeting System?",
        "It is a Mineral Prospectivity Modelling system // that ranks gold exploration targets // by combining geological knowledge, "
        "comparison with known deposits, and machine learning. // It is meant to be a transparent decision-support framework, not just a "
@@ -813,7 +747,7 @@ s += Q("Have you completed the targeting system?",
        "Nicaragua data.")
 
 # ================================================================== PART 17
-s += section(17, "Your prototype — the full presentation",
+s += section(17, "Gold project — our prototype: the full presentation",
              "About 8–10 minutes. Read straight through if they let you. Stop after each block and check: “Shall I continue?”")
 s.append(CUE("Optional: share gold-exploration.streamlit.app (Map tab) while you speak."))
 s.append(P("1. The idea", "h3"))
@@ -858,7 +792,7 @@ s.append(SAY("The limits: synthetic data, labels biased to easy deposits, uneven
              "deeper into any part."))
 
 # ================================================================== PART 18
-s += section(18, "Live demo script", "Share only the browser tab. 5 minutes.")
+s += section(18, "Gold project — live demo script", "Share only the browser tab. 5 minutes.")
 for cue, say in [
     ("Top of the page", "At the top: machine learning 0.939 on honest spatial testing, // fuzzy logic 0.924 with no training, // 90 percent of "
      "blind deposits found, // fifteen targets."),
@@ -879,7 +813,7 @@ for cue, say in [
 s.append(P("If the app does not load: “It is on a free server that sometimes sleeps — let me show the result figures instead.”", "small"))
 
 # ================================================================== PART 19
-s += section(19, "Project cross-questions")
+s += section(19, "Gold project — cross-questions")
 s += Q("Why synthetic data? Isn’t that a weakness?",
        "It is a limitation, and I say it clearly. // Your data is internal and I had two days. // But synthetic data gave me a known truth, // "
        "including ten blind deposits, so I could test fairly.",
@@ -932,7 +866,7 @@ s += Q("What would you improve first?",
        "Kriging for soils, checking RTP at low latitude, tuning fuzzy rules with geologists, stricter confidence, and a real LLM-built Library.")
 
 # ================================================================== PART 20
-s += section(20, "Technical questions — geology")
+s += section(20, "Gold project — technical questions: geology")
 s += Q("Mineral occurrence, deposit, prospect, prospectivity — difference?",
        "An occurrence is where the mineral has been seen. // A deposit is a concentration that may be economic. // A prospect is an area worth "
        "exploring further. // Prospectivity is how favourable an area looks — a relative score.")
@@ -971,7 +905,7 @@ s += Q("What do NI 43-101 and JORC mean?",
        "resources are Inferred, Indicated or Measured.")
 
 # ================================================================== PART 21
-s += section(21, "Technical questions — geophysics")
+s += section(21, "Gold project — technical questions: geophysics")
 s += Q("Gravity vs magnetic methods?",
        "Gravity measures density differences; magnetics measures magnetic properties, mainly magnetite. // Gravity is good for basins, intrusions "
        "and big structures; // magnetics for lithology, faults, intrusions and alteration. // They complement each other.")
@@ -1004,7 +938,7 @@ s += Q("Which geophysics would you add to the gold project?",
        "IP and resistivity for sulphides and silicified veins, // gravity for structure, // and magnetic inversion for depth.")
 
 # ================================================================== PART 22
-s += section(22, "Technical questions — machine learning, GIS and LLMs")
+s += section(22, "Gold project — technical questions: ML, GIS and LLMs")
 s += Q("Features vs labels?",
        "Features are the inputs — like distance to fault. // Labels are the answers to learn — here, old workings = 1.")
 s += Q("What is feature engineering?",
@@ -1048,7 +982,7 @@ s += Q("What is RAG? Embeddings?",
        "texts can be found. // But similar words do not always mean similar geology.")
 
 # ================================================================== PART 23
-s += section(23, "Scenario questions — “What would you do if…”")
+s += section(23, "Gold project — scenario questions")
 s += Q("We give you magnetic, radiometric and soil data. How do you start?",
        "First inspect, not model. // Check coordinate systems, coverage, resolution, units, missing values and quality. // Align them on one "
        "grid, look at distributions, build geological features, // keep validation data separate, // and only then model with spatial "
@@ -1109,8 +1043,10 @@ s += Q("Tell us about teamwork.",
 s += Q("How do you handle disagreement in a team?",
        "Understand their reasoning first, // compare options with data, // and if needed test both and compare the results.")
 s += Q("Tell us about a failure.",
-       "Early in my studies I took on too many projects and my grades suffered. // I learned to plan and prioritise, // and now I finish what I "
-       "start, step by step.")
+       "In my gold prototype, my first targets were too large — four to six square kilometres — // and every target came out as "
+       "‘Medium’ confidence, so the ranking was not useful. // I found the cause — uncertainty was growing with the score itself — // "
+       "switched to relative uncertainty and tightened the target threshold. // Lesson: check whether the output is useful, not only "
+       "whether the code runs.")
 s += Q("How do you handle pressure / deadlines?",
        "I break the work into small steps and finish the most important first. // This prototype is an example — two days, step by step, with "
        "checks at each stage.")
@@ -1120,8 +1056,8 @@ s += Q("Where do you see yourself in five years?",
 s += Q("Are you comfortable with fieldwork / travel?",
        "Yes. // I have done geophysical and geological field training, // and I understand the care fieldwork needs.")
 s += Q("Can you work remotely? Availability?",
-       "Yes, I am comfortable working remotely with Python, Git and online tools. // I am available from [your start date], about [hours] per week.",
-       verify="Your real start date and hours (Part 0, item 12).")
+       "Yes, I am comfortable working remotely with Python, Git and online tools, // and I will align my schedule with the internship "
+       "timeline you need.")
 s += Q("What if you get a better offer?",
        "This project matches exactly what I want to learn — geophysics with data science for exploration — // so it is my first choice.")
 s += Q("Do you have other interviews?",
@@ -1157,17 +1093,17 @@ s.append(P("Thank-you email (send within 24 hours)", "h2"))
 s.append(P("<b>Subject:</b> Thank you — Integrated Gold Exploration Targeting System interview<br/><br/>"
            "Dear [Name],<br/><br/>"
            "Thank you for taking the time to speak with me today about the Integrated Gold Exploration Targeting System. "
-           "I enjoyed discussing [one topic from the interview, e.g. spatial validation / the Nicaragua data].<br/><br/>"
+           "I especially enjoyed discussing how the system could be validated on your Nicaragua data.<br/><br/>"
            "The prototype I showed is available here: gold-exploration.streamlit.app. I would be very glad to contribute on the "
            "geology and geophysics side and to learn from your team.<br/><br/>"
-           "Kind regards,<br/>Md Ghulam Yezdani<br/>BS–MS Exploration Geophysics, IIT Kharagpur<br/>[phone] · [email]", "say"))
+           "Kind regards,<br/>Md Ghulam Yezdani<br/>BS–MS Exploration Geophysics, IIT Kharagpur", "say"))
 
 # ================================================================== PART 27
 s += section(27, "One-page memory card", "Keep this open during the interview.")
 s.append(table([
     ["Topic", "Remember"],
     ["You", "4th-year BS–MS Exploration Geophysics, IIT KGP · field: seismic, MASW, GM counter, SP, resistivity/VES · Odisha mapping"],
-    ["Andaman", "WGM2012 + GEBCO · UTM · basement ≈ 2.5 km · Moho ≈ [__] km · HGM, tilt, shape index · 2D weighted compact inversion (MATLAB)"],
+    ["Andaman", "WGM2012 + GEBCO · UTM · basement ≈ 2.5 km · Moho ≈ 25 km · HGM, tilt, shape index · 2D weighted compact inversion (MATLAB)"],
     ["Payakaraopeta", "Free-air & Bouguer · 3rd-order polynomial regional · IGRF · Hilbert transform · RTP"],
     ["ML / DL", "SEG 2016 lithofacies: 4,149 samples, 9 wells, 4 models, macro-F1 · F3 seismic facies CNN · SIH EfficientNetB3 + FastAPI"],
     ["Company", "Global mining investor, exploration → refining · Americas, Europe, Asia"],
