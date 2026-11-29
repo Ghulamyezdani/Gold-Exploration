@@ -1,0 +1,15 @@
+name,country,deposit_type,host_class,setting
+Midas,USA,LS_epithermal,volcanic,Miocene bimodal volcanics - northern Nevada Rift
+Sleeper,USA,LS_epithermal,volcanic,Miocene rhyolite - northern Nevada
+Mule Canyon,USA,LS_epithermal,volcanic,Miocene mafic volcanics - northern Nevada Rift
+Hishikari,Japan,LS_epithermal,volcanic,Quaternary andesite over sedimentary basement
+El Limon,Nicaragua,LS_epithermal,volcanic,Tertiary volcanic arc
+La Libertad,Nicaragua,LS_epithermal,volcanic,Tertiary volcanic arc
+La India,Nicaragua,LS_epithermal,volcanic,Tertiary volcanic arc
+Yanacocha,Peru,HS_epithermal,volcanic,Miocene volcanic arc
+Pueblo Viejo,Dominican Republic,HS_epithermal,volcanic,Cretaceous island arc
+Bingham Canyon,USA,porphyry_Cu_Au,intrusive,Eocene monzonite porphyry
+Grasberg,Indonesia,porphyry_Cu_Au,intrusive,Pliocene intrusive complex
+Goldstrike (Carlin trend),USA,carlin,carbonate_sediment,Palaeozoic carbonate host - Nevada
+Golden Mile (Kalgoorlie),Australia,orogenic,mafic_metavolcanic,Archaean greenstone belt
+Muruntau,Uzbekistan,orogenic,metasediment,Palaeozoic metasedimentary belt

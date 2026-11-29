@@ -1,0 +1,23 @@
+name: igets
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - geopandas
+  - rasterio
+  - pyproj
+  - shapely
+  - scikit-learn
+  - lightgbm
+  - xgboost
+  - shap
+  - matplotlib
+  - pyyaml
+  - pydantic
+  - streamlit
+  - pytest
+  - pip
+  - pip:
+      - -e .
