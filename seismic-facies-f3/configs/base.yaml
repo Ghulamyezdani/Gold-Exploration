@@ -1,0 +1,16 @@
+# Shared defaults (see f3facies/train.py DEFAULTS). Sweep runs override single keys.
+arch: unet
+base: 16
+depth: 4
+dropout: 0.1
+batch_size: 16
+patch_width: 256
+steps_per_epoch: 60
+lr: 0.001
+weight_decay: 0.0001
+class_weight_power: 0.5
+dice: 0.5
+augment: true
+val_frac: 0.15
+val_gap: 10
+seed: 42
