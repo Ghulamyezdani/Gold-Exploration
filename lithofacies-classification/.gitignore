@@ -1,0 +1,9 @@
+# Trained models are rebuilt by scripts/run_pipeline.py (too large for git)
+models/
+*.log
+__pycache__/
+.ipynb_checkpoints/
+# The repository-root .gitignore ignores every data/ folder; keep this one.
+!data/
+!data/raw/
+!data/raw/facies_vectors.csv

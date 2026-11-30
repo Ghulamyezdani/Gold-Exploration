@@ -1,0 +1,18 @@
+Best model: RandomForest
+Blind wells: ['SHANKLE', 'LUKE G U']
+
+              precision    recall  f1-score   support
+
+          SS      0.545     0.270     0.361        89
+        CSiS      0.458     0.874     0.601       206
+        FSiS      0.840     0.341     0.486       246
+        SiSh      0.460     0.690     0.552        42
+          MS      0.000     0.000     0.000        21
+          WS      0.683     0.458     0.548       155
+           D      0.828     0.649     0.727        37
+          PS      0.618     0.737     0.672       114
+          BS      0.000     0.000     0.000         0
+
+    accuracy                          0.545       910
+   macro avg      0.492     0.447     0.439       910
+weighted avg      0.633     0.545     0.535       910

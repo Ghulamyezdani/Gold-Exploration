@@ -100,3 +100,11 @@ data/, outputs/           generated, not committed
 * The model is 2D. Depth comes from deposit-type rules and surface-leakage logic; real depth needs drilling
   and inversion (e.g. magnetic inversion with SimPEG).
 * The Library is a 14-deposit illustration. The company's version is built from 10,000+ reports.
+
+---
+
+### Also in this repository
+
+[`lithofacies-classification/`](lithofacies-classification/): machine-learning lithofacies
+classification from well logs (SEG 2016 dataset). It is a separate, self-contained project
+with its own README and requirements.
