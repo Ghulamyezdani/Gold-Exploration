@@ -1,6 +1,0 @@
-{
- "note": "Published reference: Alaudah, Michalowicz, Alfarraj & AlRegib (2019), A machine-learning benchmark for facies classification, Interpretation 7(3), SE175-SE187 - strongest baseline row (section-based deconvnet + augmentation + skip connections), test sets 1 and 2. mIoU was not reported for that row. This project's rows are filled in by scripts/make_report.py from reports/test_metrics.json.",
- "rows": [
-  {"Model": "Alaudah et al. 2019 - section-based + aug + skip (published)", "PA": 0.905, "MCA": 0.817, "FWIU": 0.832}
- ]
-}

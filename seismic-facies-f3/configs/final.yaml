@@ -1,3 +1,0 @@
-# Final model: filled in from the sweep winner, trained for longer.
-epochs: 40
-val_every: 2
