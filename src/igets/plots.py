@@ -39,7 +39,7 @@ def map_panel(fig, ax, arr, grid, title, cmap="viridis", **ov):
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.02)
 
 
-def data_overview(feats, grid, faults, workings, path, label="SYNTHETIC demo district"):
+def data_overview(feats, grid, faults, workings, path):
     fig, axs = plt.subplots(2, 3, figsize=(13, 8))
     items = [("rtp", "Aeromagnetics RTP (nT)", "RdYlBu_r"), ("k_th_ratio", "Radiometrics K/Th", "magma"),
              (next(c for c in ("as_z", "hg_z", "au_z") if c in feats.columns), "Soil pathfinder (z-score, IDW)", "YlOrRd"), ("dist_fault", "Distance to fault (m)", "cividis_r"),
@@ -47,24 +47,24 @@ def data_overview(feats, grid, faults, workings, path, label="SYNTHETIC demo dis
     for ax, (c, t, cm) in zip(axs.ravel(), items):
         map_panel(fig, ax, feats[c].to_numpy(), grid, t, cm, faults=faults if c == "dist_fault" else None,
                   workings=workings)
-    fig.suptitle(f"Input layers on the model grid ({label})", fontsize=12)
+    fig.suptitle("Input layers on the model grid (SYNTHETIC demo district)", fontsize=12)
     fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
 
 
-def model_maps(integ, scores, grid, faults, workings, targets, truth, path, label="SYNTHETIC demo"):
+def model_maps(integ, scores, grid, faults, workings, targets, truth, path):
     fig, axs = plt.subplots(2, 3, figsize=(14, 9))
     panels = [(integ["rank_ml"], "1  Data-driven: ML (rank)", "viridis"),
               (integ["rank_fuzzy"], "2  Knowledge-driven: fuzzy gamma (rank)", "viridis"),
               (integ["rank_analogue"], "3  Analogue similarity (rank)", "viridis"),
               (integ["prospectivity"], "Combined prospectivity", "inferno"),
               (integ["confidence"], "Confidence (agreement + ML certainty)", "RdYlGn"),
-              (integ["prospectivity"], "Ranked targets (cyan)" + (" + blind deposits" if truth is not None else " + faults"), "inferno")]
+              (integ["prospectivity"], "Ranked targets (cyan) + blind deposits", "inferno")]
     for i, (ax, (a, t, cm)) in enumerate(zip(axs.ravel(), panels)):
         map_panel(fig, ax, np.asarray(a, float), grid, t, cm, workings=workings,
                   faults=faults if i == 5 else None, targets=targets if i >= 3 else None,
                   truth=truth if i == 5 else None)
     axs[1, 2].legend(loc="lower left", fontsize=7)
-    fig.suptitle(f"Three approaches side by side -> one prospectivity map ({label})", fontsize=12)
+    fig.suptitle("Three approaches side by side -> one prospectivity map (SYNTHETIC demo)", fontsize=12)
     fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
 
 

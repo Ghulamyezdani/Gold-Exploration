@@ -11,57 +11,40 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))  # works without 'pip install -e .' (needed online)
+OUT = ROOT / "outputs" / "demo"
 st.set_page_config(page_title="IGETS - Gold Targeting", layout="wide")
-
-AREAS = {
-    "Nevada, USA - REAL public USGS data": dict(
-        config="config/nevada.yaml", out="nevada", synthetic=False,
-        caption="REAL public data (USGS): Comstock district, western Nevada - low-sulphidation epithermal gold, "
-                "the same deposit style as Nicaragua. Labels = 185 past-producing lode-gold mines (MRDS); "
-                "148 prospects/occurrences are kept aside as an independent test."),
-    "Synthetic demo district": dict(
-        config="config/demo.yaml", out="demo", synthetic=True,
-        caption="SYNTHETIC demo district - built to test the workflow, with hidden 'blind' deposits. Not real data."),
-}
-area = st.sidebar.radio("Study area", list(AREAS))
-A = AREAS[area]
-OUT = ROOT / "outputs" / A["out"]
 
 
 @st.cache_resource(show_spinner=False)
-def ensure_results(config, out, synthetic):
-    if not (ROOT / "outputs" / out / "metrics.json").exists():
+def ensure_results():
+    if not (OUT / "metrics.json").exists():
         from igets.pipeline import run
-        run(config, root=str(ROOT), synthetic=synthetic, quick=True)
+        run("config/demo.yaml", root=str(ROOT), synthetic=True, quick=True)
     return True
 
 
-with st.spinner("First start for this area: running all models (one to a few minutes)..."):
-    ensure_results(A["config"], A["out"], A["synthetic"])
+with st.spinner("First start: generating the district and running all models (about 1 minute)..."):
+    ensure_results()
 
 metrics = json.load(open(OUT / "metrics.json"))
 targets = pd.read_csv(OUT / "targets.csv")
 cells = pd.read_csv(OUT / "cells.csv.gz")
-real = not A["synthetic"]
 
 st.title("Integrated Gold Exploration Targeting System")
-st.caption(A["caption"])
+st.caption("SYNTHETIC demo district - prototype of the workflow. Not real data.")
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("ML spatial-CV AUC", f"{metrics['auc']['ml']:.3f}")
 c2.metric("Fuzzy AUC (no training)", f"{metrics['auc']['fuzzy']:.3f}")
-if real:
-    c3.metric("Independent prospects in top 10%", f"{metrics['occurrence_check']['combined']['in_top10pct']:.0%}")
-else:
-    c3.metric("Blind deposits found (top 10%)", f"{metrics['blind_deposits_top10pct']['combined']:.0%}")
+c3.metric("Blind deposits found (top 10%)", f"{metrics['blind_deposits_top10pct']['combined']:.0%}")
 c4.metric("Targets", metrics["n_targets"])
 
 tab_map, tab_targets, tab_valid, tab_lib = st.tabs(["Map", "Targets", "Validation", "Library"])
 
 with tab_map:
-    layers = ["prospectivity", "confidence", "rank_ml", "rank_fuzzy", "rank_analogue", "rtp", "tilt", "k_th_ratio",
-              "au_z", "as_z", "sb_z", "hg_z", "dist_fault", "fz_pathway", "fz_trap", "fz_alteration", "fz_leakage"]
-    layer = st.selectbox("Layer", [c for c in layers if c in cells.columns])
+    layer = st.selectbox("Layer", ["prospectivity", "confidence", "rank_ml", "rank_fuzzy", "rank_analogue",
+                                   "rtp", "tilt", "k_th_ratio", "au_z", "as_z", "dist_fault",
+                                   "fz_pathway", "fz_trap", "fz_alteration", "fz_leakage"])
     nx = int(np.sqrt(len(cells)))
     arr = cells[layer].to_numpy(float).reshape(-1, nx)
     ext = [cells.x.min() / 1e3, cells.x.max() / 1e3, cells.y.min() / 1e3, cells.y.max() / 1e3]
@@ -96,11 +79,10 @@ with tab_targets:
 
 with tab_valid:
     st.dataframe(pd.DataFrame(metrics["cv"]), use_container_width=True)
-    for f in ["01_input_layers.png", "02_models_and_targets.png", "04_spatial_vs_random_cv.png", "03_success_rate.png", "05_shap_importance.png"]:
+    for f in ["04_spatial_vs_random_cv.png", "03_success_rate.png", "05_shap_importance.png"]:
         st.image(str(OUT / "figures" / f))
-    keys = ["hide_and_rediscover_top10pct", "workings_in_top10pct_area"] + (
-        ["occurrence_check"] if real else ["blind_deposits_top10pct"])
-    st.json({k: metrics.get(k) for k in keys})
+    st.json({k: metrics[k] for k in ["hide_and_rediscover_top10pct", "blind_deposits_top10pct",
+                                     "workings_in_top10pct_area"]})
     st.dataframe(pd.read_csv(OUT / "wofe.csv"))
 
 with tab_lib:

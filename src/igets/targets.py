@@ -22,36 +22,12 @@ FEATURE_LABELS = {
     "tilt": "tilt-derivative low", "k": "potassium high", "th": "thorium level",
     "k_th_ratio": "high K/Th (sericite/adularia alteration)", "k_residual": "K above host-rock norm",
     "au_z": "soil Au anomaly", "as_z": "soil As anomaly", "sb_z": "soil Sb anomaly", "hg_z": "soil Hg anomaly",
-    "pathfinder_pc1": "combined pathfinder anomaly (PCA factor)", "geochem_coverage": "soil sampling coverage",
+    "pathfinder_pc1": "Au-As-Sb pathfinder association", "geochem_coverage": "soil sampling coverage",
 }
 
 
 def _label(f):
     return FEATURE_LABELS.get(f, f.replace("host_", "host: "))
-
-
-def _split_large(lab, n, prosp, grid, tc):
-    """Very large patches are not drill targets: inside any patch bigger than max_area_km2 keep only its best
-    cells (raising the threshold step by step), which splits it into several compact targets."""
-    max_cells = int(tc.get("max_area_km2", 1e9) * 1e6 / grid.cell ** 2)
-    out, nxt = lab.copy(), n + 1
-    for t in range(1, n + 1):
-        cells = np.flatnonzero(lab == t)
-        if len(cells) <= max_cells:
-            continue
-        out[cells] = 0
-        q = 0.0
-        while True:
-            q = min(q + 0.1, 0.9)
-            keep = cells[prosp[cells] >= np.quantile(prosp[cells], q)]
-            m = np.zeros(lab.size, bool); m[keep] = True
-            sub, k = ndimage.label(m.reshape(grid.shape), structure=np.ones((3, 3)))
-            sub = sub.ravel()
-            if np.bincount(sub)[1:].max() <= max_cells or q >= 0.9:
-                break
-        for j in range(1, k + 1):
-            out[sub == j] = nxt; nxt += 1
-    return out, nxt - 1
 
 
 def make_targets(feats, integ, comps, analog_details, shap_df, faults, workings_cells, grid, cfg):
@@ -62,7 +38,6 @@ def make_targets(feats, integ, comps, analog_details, shap_df, faults, workings_
     mask = (prosp >= thr) & valid
     lab, n = ndimage.label(mask.reshape(grid.shape), structure=np.ones((3, 3)))
     lab = lab.ravel()
-    lab, n = _split_large(lab, n, prosp, grid, tc)
     sizes = np.bincount(lab)
     keep = [i for i in range(1, n + 1) if sizes[i] >= tc["min_cells"]]
     dtype = cfg["deposit_type"]
