@@ -42,7 +42,7 @@ def map_panel(fig, ax, arr, grid, title, cmap="viridis", **ov):
 def data_overview(feats, grid, faults, workings, path):
     fig, axs = plt.subplots(2, 3, figsize=(13, 8))
     items = [("rtp", "Aeromagnetics RTP (nT)", "RdYlBu_r"), ("k_th_ratio", "Radiometrics K/Th", "magma"),
-             ("as_z", "Soil As (z-score, IDW)", "YlOrRd"), ("dist_fault", "Distance to fault (m)", "cividis_r"),
+             (next(c for c in ("as_z", "hg_z", "au_z") if c in feats.columns), "Soil pathfinder (z-score, IDW)", "YlOrRd"), ("dist_fault", "Distance to fault (m)", "cividis_r"),
              ("tilt", "Tilt derivative (deg)", "RdBu_r"), ("host_membership", "Host-rock favourability", "Greens")]
     for ax, (c, t, cm) in zip(axs.ravel(), items):
         map_panel(fig, ax, feats[c].to_numpy(), grid, t, cm, faults=faults if c == "dist_fault" else None,

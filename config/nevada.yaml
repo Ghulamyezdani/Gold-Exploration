@@ -1,0 +1,65 @@
+# REAL study area: Comstock–Pyramid district, western Nevada (Walker Lane), USA.
+# Low-sulphidation epithermal gold — the same deposit style as Sun Valley's Nicaragua test case.
+# All inputs are public USGS data, prepared by scripts/prepare_nevada.py into datasets/nevada/.
+name: nevada_comstock_real
+description: >
+  REAL public data (USGS): Nevada state geologic map and faults, DS 234 aeromagnetics (reduced to pole here),
+  NURE-based radiometric K and Th grids, National Geochemical Survey (As, Hg), and MRDS lode-gold sites.
+crs: EPSG:32611             # UTM zone 11N (Nevada)
+bounds: [255000, 4330000, 355000, 4430000]   # 100 x 100 km
+cell_size: 500              # the magnetic grid is 500 m, radiometrics 2 km, soils ~1 per 15 km2 -> 500 m cells
+block_size: 10000           # spatial cross-validation blocks
+seed: 42
+
+paths:
+  raw: datasets/nevada
+  out: outputs/nevada
+
+layers:
+  rtp: rtp_nT.tif
+  k: k_pct.tif
+  th: th_ppm.tif
+  geology: geology.gpkg
+  faults: faults.gpkg
+  soils: soils.csv
+  workings: workings.gpkg          # MRDS producing / past-producing lode-gold mines -> positive labels
+  occurrences: occurrences.gpkg    # MRDS gold prospects and occurrences -> independent test (never used to train)
+
+geochem:
+  elements: [as, hg]        # arsenic and mercury: epithermal pathfinders (no usable gold assays in the NGS)
+  idw_max_dist: 6000        # regional sampling: about one sample per 15 km2
+  idw_k: 8
+
+deposit_type: LS_epithermal
+volcanic_units: [andesite, basalt, rhyolite_tuff, volcanic_undiff]
+host_membership:
+  andesite: 1.0
+  volcanic_undiff: 0.85
+  basalt: 0.85              # mostly the 'Andesite and basalt flows' unit
+  rhyolite_tuff: 0.8
+  metavolcanic: 0.5
+  intrusive: 0.4
+  mixed_igneous_sedimentary: 0.4
+  sedimentary: 0.3
+  alluvium: 0.05            # young valley fill covers bedrock
+  water: 0.0
+
+labels:
+  positive_radius: 500
+  negative_min_dist: 2000
+
+fuzzy:
+  gamma: 0.85
+  memberships:
+    dist_fault:        [decreasing, 30, 8]
+    dist_intersection: [decreasing, 25, 8]
+    mag_residual:      [decreasing, 20, 8]
+    tilt:              [decreasing, 30, 10]
+    k_th_ratio:        [increasing, 80, 8]
+    k_residual:        [increasing, 80, 8]
+    as_z:              [increasing, 85, 6]
+    hg_z:              [increasing, 85, 6]
+
+targets:
+  top_area_fraction: 0.03
+  min_cells: 3

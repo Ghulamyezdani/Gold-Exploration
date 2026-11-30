@@ -1,0 +1,57 @@
+{
+ "magnetics": "RTP grid (238, 239), 100% covered, range -857..1334 nT",
+ "k_pct.tif": "(240, 240), 100% covered, range 0.01..3.11, median 1.69",
+ "th_ppm.tif": "(240, 240), 100% covered, range 0.11..22.42, median 8.00",
+ "geology": [
+  {
+   "unit": "alluvium",
+   "km2": 7187.0
+  },
+  {
+   "unit": "andesite",
+   "km2": 1589.0
+  },
+  {
+   "unit": "basalt",
+   "km2": 2305.0
+  },
+  {
+   "unit": "intrusive",
+   "km2": 1113.0
+  },
+  {
+   "unit": "metavolcanic",
+   "km2": 162.0
+  },
+  {
+   "unit": "mixed_igneous_sedimentary",
+   "km2": 215.0
+  },
+  {
+   "unit": "rhyolite_tuff",
+   "km2": 731.0
+  },
+  {
+   "unit": "sedimentary",
+   "km2": 741.0
+  },
+  {
+   "unit": "volcanic_undiff",
+   "km2": 24.0
+  },
+  {
+   "unit": "water",
+   "km2": 334.0
+  }
+ ],
+ "faults": "2703 fault segments; kinds {'certain': 2157, 'approximate': 330, 'concealed': 216}",
+ "labels": "185 past-producing / producing lode-gold mines (positive labels); 148 prospects + occurrences kept for an independent test",
+ "label_models": {
+  "not classified": 106,
+  "150: Epithermal vein, Comstock": 68,
+  "85: Polymetallic veins": 4,
+  "154: Epithermal quartz-alunite Au": 3,
+  "79: Porphyry Cu-Mo": 2
+ },
+ "geochemistry": "894 samples; As measured 307, Hg measured 842"
+}

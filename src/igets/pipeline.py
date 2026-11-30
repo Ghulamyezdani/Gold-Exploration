@@ -18,7 +18,7 @@ from scipy.spatial import cKDTree
 
 from . import plots
 from .features import build_features, model_columns
-from .geoclean import clean_soils
+from .geoclean import clean_soils, clean_soils_generic
 from .grid import Grid
 from .integrate import combine
 from .library.analogues import analogue_model
@@ -55,11 +55,16 @@ def run(config_path: str, root: str = ".", synthetic: bool = True, quick: bool =
     geology = gpd.read_file(raw / L["geology"])
     faults = gpd.read_file(raw / L["faults"]).to_crs(cfg["crs"])
     workings = gpd.read_file(raw / L["workings"]).to_crs(cfg["crs"])
-    collars = pd.read_csv(raw / L["collars"])
+    collars = pd.read_csv(raw / L["collars"]) if L.get("collars") and (raw / L["collars"]).exists() else None
+    occ = (gpd.read_file(raw / L["occurrences"]).to_crs(cfg["crs"])
+           if L.get("occurrences") and (raw / L["occurrences"]).exists() else None)
     soils_raw = pd.read_csv(raw / L["soils"])
 
     # 2 CLEAN
-    soils, qa = clean_soils(soils_raw, cfg["crs"])
+    if "geochem" in cfg:
+        soils, qa = clean_soils_generic(soils_raw, cfg["crs"], cfg["geochem"]["elements"])
+    else:
+        soils, qa = clean_soils(soils_raw, cfg["crs"])
     log(f"GeoClean: {qa}")
 
     # 3 GRID
@@ -139,7 +144,21 @@ def run(config_path: str, root: str = ".", synthetic: bool = True, quick: bool =
         log("blind deposits (synthetic truth, never used):\n" + blind.to_string())
     else:
         truth = None
-    drill = {k: drill_check(np.nan_to_num(v, nan=-1), valid, collars, grid) for k, v in scores_all.items()}
+    drill = ({k: drill_check(np.nan_to_num(v, nan=-1), valid, collars, grid) for k, v in scores_all.items()}
+             if collars is not None else None)
+    occ_check = None
+    if occ is not None:  # independent test: known prospects/occurrences never used as labels
+        oi = grid.cell_index(occ.geometry.x.to_numpy(), occ.geometry.y.to_numpy())
+        oi = oi[(oi >= 0)]
+        oi = oi[valid[oi]]
+        occ_check = {}
+        for k, v in scores_all.items():
+            r = pd.Series(v[valid]).rank(pct=True)
+            rank = np.full(len(v), np.nan); rank[valid] = r.to_numpy()
+            occ_check[k] = {"n": int(len(oi)), "mean_pct_rank": round(float(np.nanmean(rank[oi])), 3),
+                            "in_top10pct": round(float(np.nanmean(rank[oi] >= 0.9)), 3),
+                            "in_top20pct": round(float(np.nanmean(rank[oi] >= 0.8)), 3)}
+        log(f"independent occurrences check: {occ_check}")
 
     # SHAP for cells in the top 10 % (explanations for targets)
     top = np.flatnonzero(valid & (integ["prospectivity"].to_numpy() >= np.nanquantile(
@@ -189,7 +208,7 @@ def run(config_path: str, root: str = ".", synthetic: bool = True, quick: bool =
         "blind_deposits_top10pct": None if blind is None else
             dict(zip(blind["method"], blind["blind_found_top10pct"].round(3))),
         "n_blind": None if blind is None else int(blind["n_blind"].iloc[0]),
-        "drill_check": drill, "n_targets": int(len(tdf)),
+        "drill_check": drill, "occurrence_check": occ_check, "n_targets": int(len(tdf)),
         "shap_top": shap_global.sort_values(ascending=False).head(8).round(4).to_dict(),
     }
     json.dump(metrics, open(out / "metrics.json", "w"), indent=2, default=float)
