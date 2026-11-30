@@ -45,19 +45,16 @@ def cell_evidence(feats: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     mp = cfg["fuzzy"]["memberships"]
     cov = feats["geochem_coverage"].to_numpy() == 1
     m = lambda c: np.nan_to_num(logistic_membership(feats[c].to_numpy(), *mp[c],
-                                                    mask=cov if c.endswith("_z") else None))
-    pf = [c for c in ("as_z", "sb_z", "hg_z") if c in feats.columns and c in mp]
-    au = m("au_z") if ("au_z" in feats.columns and "au_z" in mp) else None
+                                                    mask=cov if c in ("au_z", "as_z", "sb_z") else None))
     mag_low = fuzzy_or(m("mag_residual"), m("tilt"))
     ev = pd.DataFrame({
         "near_structure": fuzzy_or(m("dist_fault"), m("dist_intersection")),
-        "volcanic_host": feats["unit"].isin(cfg.get("volcanic_units", ["andesite", "tuff", "rhyolite"])).astype(float).to_numpy(),
+        "volcanic_host": feats["unit"].isin(["andesite", "tuff", "rhyolite"]).astype(float).to_numpy(),
         "mag_low": mag_low,
         "mag_high": logistic_membership(feats["mag_residual"].to_numpy(), "increasing", 80, 8),
         "k_alteration": fuzzy_or(m("k_th_ratio"), m("k_residual")),
-        # no gold assay in the data -> gold leakage is 'unknown' (0.5), not 'absent'
-        "au_leakage": np.where(cov, 0.2 + 0.8 * au, 0.5) if au is not None else np.full(len(feats), 0.5),
-        "as_sb_leakage": np.where(cov, 0.2 + 0.8 * np.mean([m(c) for c in pf], axis=0), 0.5),
+        "au_leakage": np.where(cov, 0.2 + 0.8 * m("au_z"), 0.5),
+        "as_sb_leakage": np.where(cov, 0.2 + 0.8 * 0.5 * (m("as_z") + m("sb_z")), 0.5),
     })
     return ev
 
@@ -83,7 +80,7 @@ def analogue_model(feats: pd.DataFrame, cfg: dict) -> tuple[np.ndarray, pd.DataF
 
 def nearest_analogues(best_type: str, host_unit: str, k: int = 3) -> list[str]:
     lib = load_library()
-    host_class = "volcanic" if host_unit in ("andesite", "tuff", "rhyolite", "rhyolite_tuff", "basalt") else host_unit
+    host_class = "volcanic" if host_unit in ("andesite", "tuff", "rhyolite") else host_unit
     cand = lib[lib["deposit_type"] == best_type].copy()
     cand["match"] = (cand["host_class"] == host_class).astype(int)
     cand = cand.sort_values("match", ascending=False)

@@ -81,16 +81,11 @@ def densify(lines: gpd.GeoSeries, step: float = 25.0) -> np.ndarray:
 
 
 def fault_intersections(faults: gpd.GeoDataFrame) -> np.ndarray:
-    """Points where faults cross. An STR-tree finds candidate pairs, so thousands of real faults stay fast."""
-    from shapely.strtree import STRtree
     pts = []
     geoms = list(faults.geometry)
-    tree = STRtree(geoms)
-    for i, g in enumerate(geoms):
-        for j in tree.query(g):
-            if j <= i:
-                continue
-            p = g.intersection(geoms[j])
+    for i in range(len(geoms)):
+        for j in range(i + 1, len(geoms)):
+            p = geoms[i].intersection(geoms[j])
             if p.is_empty:
                 continue
             for q in getattr(p, "geoms", [p]):
@@ -113,7 +108,7 @@ def robust_z(v: np.ndarray) -> np.ndarray:
     return (v - med) / (mad if mad > 0 else np.nanstd(v))
 
 
-def idw(xy_s, v, xy_t, k=16, power=2.0, max_dist=600.0, min_dist=125.0):  # noqa: E501
+def idw(xy_s, v, xy_t, k=16, power=2.0, max_dist=600.0, min_dist=125.0):
     """Inverse-distance weighting. Cells farther than max_dist from any sample -> NaN (no coverage).
     min_dist (half a cell) stops a single sample that sits on a cell centre from dominating it."""
     tree = cKDTree(xy_s)
@@ -187,35 +182,27 @@ def build_features(grid: Grid, cfg: dict, layers: dict) -> tuple[pd.DataFrame, d
     extra["faults"] = faults
     extra["intersections"] = ipts
 
-    # ---- leakage: soil geochemistry (elements configurable; default = synthetic demo's Au, As, Sb)
-    gc = cfg.get("geochem", {})
-    elements = gc.get("elements", ["au", "as", "sb"])
-    max_d = gc.get("idw_max_dist", 600.0)
-    k_n = gc.get("idw_k", 16)
-    min_d = gc.get("idw_min_dist", grid.cell / 2)
+    # ---- leakage: soil geochemistry
     soils = layers["soils"]
     xy_s = soils[["x", "y"]].to_numpy()
     logs = {}
-    for el in elements:
-        col = f"{el.capitalize()}_ppm"
+    for el, col in [("au", "Au_ppm"), ("as", "As_ppm"), ("sb", "Sb_ppm")]:
         logs[el] = np.log10(soils[col].to_numpy(float))
-        ok = np.isfinite(logs[el])  # each element is interpolated only from samples where it was measured
-        z = robust_z(logs[el][ok])
-        feats[f"{el}_z"] = idw(xy_s[ok], z, np.c_[X, Y], k=k_n, max_dist=max_d, min_dist=min_d)
-    # pathfinder association: first principal component of the log-transformed elements (complete samples)
-    L = np.column_stack([logs[e] for e in elements])
-    full = np.isfinite(L).all(1)
-    Ls = (L[full] - L[full].mean(0)) / L[full].std(0)
-    pca = PCA(n_components=len(elements)).fit(Ls)
+        z = robust_z(logs[el])
+        feats[f"{el}_z"] = idw(xy_s, z, np.c_[X, Y])
+    # pathfinder association: first principal component of the log-transformed elements
+    L = np.c_[logs["au"], logs["as"], logs["sb"]]
+    Ls = (L - L.mean(0)) / L.std(0)
+    pca = PCA(n_components=3).fit(Ls)
     pc1 = Ls @ pca.components_[0]
     if pca.components_[0].sum() < 0:
         pc1 = -pc1
-    feats["pathfinder_pc1"] = idw(xy_s[full], pc1, np.c_[X, Y], k=k_n, max_dist=max_d, min_dist=min_d)
-    extra["pca_loadings"] = dict(zip([e.capitalize() for e in elements], np.abs(pca.components_[0]).round(3)))
+    feats["pathfinder_pc1"] = idw(xy_s, pc1, np.c_[X, Y])
+    extra["pca_loadings"] = dict(zip(["Au", "As", "Sb"], np.abs(pca.components_[0]).round(3)))
     extra["pca_explained"] = pca.explained_variance_ratio_.round(3).tolist()
     cov = cKDTree(xy_s).query(np.c_[X, Y])[0]
-    feats["geochem_coverage"] = (cov <= max_d).astype(int)
-    for c in [f"{e}_z" for e in elements] + ["pathfinder_pc1"]:
+    feats["geochem_coverage"] = (cov <= 600).astype(int)
+    for c in ["au_z", "as_z", "sb_z", "pathfinder_pc1"]:
         feats[c] = feats[c].fillna(0.0)  # no sample -> background value; coverage flag tells the model
 
     feats["valid"] = np.isfinite(feats[["rtp", "k", "th"]]).all(1).astype(int)
@@ -223,7 +210,6 @@ def build_features(grid: Grid, cfg: dict, layers: dict) -> tuple[pd.DataFrame, d
 
 
 def model_columns(feats: pd.DataFrame) -> list[str]:
-    cols = [c for g in FEATURE_GROUPS.values() for c in g if c in feats.columns]
-    cols += [c for c in feats.columns if c.endswith("_z") and c not in cols]
+    cols = [c for g in FEATURE_GROUPS.values() for c in g]
     cols += [c for c in feats.columns if c.startswith("host_") and c != "host_membership"]
     return cols

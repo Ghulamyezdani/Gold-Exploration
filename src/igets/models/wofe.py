@@ -33,9 +33,8 @@ def wofe_table(feats: pd.DataFrame, labels: np.ndarray) -> pd.DataFrame:
         "favourable host (andesite/tuff)": feats["host_membership"] >= 0.9,
         "magnetic low (residual < 20th pct)": feats["mag_residual"] < q("mag_residual", 0.2),
         "K/Th high (> 80th pct)": feats["k_th_ratio"] > q("k_th_ratio", 0.8),
+        "soil Au anomaly (z > 2)": feats["au_z"] > 2,
+        "soil As anomaly (z > 2)": feats["as_z"] > 2,
     }
-    for el, name in [("au", "Au"), ("as", "As"), ("sb", "Sb"), ("hg", "Hg")]:
-        if f"{el}_z" in feats.columns:
-            patterns[f"soil {name} anomaly (z > 2)"] = feats[f"{el}_z"] > 2
     rows = [{"evidence": k, **weights(v.to_numpy(), labels)} for k, v in patterns.items()]
     return pd.DataFrame(rows).round(3)

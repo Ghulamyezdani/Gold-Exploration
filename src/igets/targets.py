@@ -21,7 +21,7 @@ FEATURE_LABELS = {
     "rtp": "magnetic field level", "mag_residual": "magnetic low (magnetite destruction)",
     "tilt": "tilt-derivative low", "k": "potassium high", "th": "thorium level",
     "k_th_ratio": "high K/Th (sericite/adularia alteration)", "k_residual": "K above host-rock norm",
-    "au_z": "soil Au anomaly", "as_z": "soil As anomaly", "sb_z": "soil Sb anomaly", "hg_z": "soil Hg anomaly",
+    "au_z": "soil Au anomaly", "as_z": "soil As anomaly", "sb_z": "soil Sb anomaly",
     "pathfinder_pc1": "Au-As-Sb pathfinder association", "geochem_coverage": "soil sampling coverage",
 }
 
@@ -55,9 +55,7 @@ def make_targets(feats, integ, comps, analog_details, shap_df, faults, workings_
         drill_az = (dip_dir + 180) % 360                    # drill from the hanging wall, into the dip
         # depth window: deposit-type model, refined by whether gold leaks to surface
         lo, hi = DEPTH_WINDOW_M.get(dtype, (0, 500))
-        leak_col = "au_z" if "au_z" in sub.columns else max(
-            [c for c in sub.columns if c.endswith("_z")], key=lambda c: sub[c].mean())
-        surface_signal = (sub[leak_col].mean() > 1.5) and sub["geochem_coverage"].mean() > 0.5
+        surface_signal = (sub["au_z"].mean() > 1.5) and sub["geochem_coverage"].mean() > 0.5
         depth = (lo, min(hi, 150)) if surface_signal else (max(lo, 150), min(hi, 400))
         # evidence
         top_feats = shap_df.iloc[cells].mean().sort_values(ascending=False).head(3).index.tolist()
@@ -65,9 +63,8 @@ def make_targets(feats, integ, comps, analog_details, shap_df, faults, workings_
         best_type = analog_details.iloc[cells][sim_cols].mean().idxmax().replace("sim_", "")
         analogues = nearest_analogues(best_type, feats["unit"].iloc[peak])
         flags = []
-        bad = [c[:-2].capitalize() for c in ("as_z", "sb_z", "hg_z") if c in sub.columns and sub[c].mean() > 2]
-        if bad:
-            flags.append(f"elevated {'/'.join(bad)}: check refractory ore / deleterious elements")
+        if sub["as_z"].mean() > 2 or sub["sb_z"].mean() > 2:
+            flags.append("elevated As/Sb: check refractory ore / deleterious elements")
         if sub["geochem_coverage"].mean() < 0.3:
             flags.append("no soil coverage: sample before drilling")
         conf = float(integ["confidence"].iloc[cells].mean())

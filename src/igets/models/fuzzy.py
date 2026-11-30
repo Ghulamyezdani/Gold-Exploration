@@ -46,18 +46,15 @@ def fuzzy_gamma(ms: list[np.ndarray], gamma: float) -> np.ndarray:
 def fuzzy_model(feats: pd.DataFrame, cfg: dict) -> tuple[np.ndarray, pd.DataFrame]:
     fz = cfg["fuzzy"]
     cov = feats["geochem_coverage"].to_numpy() == 1
-    geochem = {c for c in feats.columns if c.endswith("_z")}
+    geochem = {"au_z", "as_z", "sb_z"}
     m = {name: logistic_membership(feats[name].to_numpy(), *params, mask=cov if name in geochem else None)
-         for name, params in fz["memberships"].items() if name in feats.columns}
+         for name, params in fz["memberships"].items()}
 
     pathway = fuzzy_or(m["dist_fault"], m["dist_intersection"])
     trap = feats["host_membership"].to_numpy(float)
     # alteration: magnetite destruction AND potassic gain are both expected; use the mean of the two OR's
     alteration = 0.5 * (fuzzy_or(m["mag_residual"], m["tilt"]) + fuzzy_or(m["k_th_ratio"], m["k_residual"]))
-    if {"au_z", "as_z", "sb_z"} <= set(m):
-        leakage = fuzzy_or(m["au_z"], 0.5 * (m["as_z"] + m["sb_z"]))
-    else:  # real data: whichever pathfinders exist (e.g. As, Hg) — the strongest counts
-        leakage = fuzzy_or(*[m[c] for c in m if c in geochem])
+    leakage = fuzzy_or(m["au_z"], 0.5 * (m["as_z"] + m["sb_z"]))
     # sampled but no anomaly -> weak negative evidence only (blind deposits leak little): floor of 0.2
     # no soil samples        -> we genuinely don't know: neutral 0.5, not 'barren'
     leakage = np.where(cov, 0.2 + 0.8 * np.nan_to_num(leakage), 0.5)

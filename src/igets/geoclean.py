@@ -74,28 +74,3 @@ def clean_soils(raw: pd.DataFrame, target_crs: str) -> tuple[pd.DataFrame, dict]
     df = df[keep].dropna(subset=["x", "y"])
     report["rows_out"] = len(df)
     return df.reset_index(drop=True), report
-
-
-def clean_soils_generic(raw: pd.DataFrame, target_crs: str, elements: list[str]) -> tuple[pd.DataFrame, dict]:
-    """Real-data cleaner: columns sample_id, x, y, crs_epsg and one column per element in ppm
-    (e.g. 'As', 'Hg'); values may be numbers or censored strings like '<10'."""
-    report = {"rows_in": len(raw)}
-    df = raw.drop_duplicates(subset=["sample_id"]).copy()
-    report["duplicates_removed"] = report["rows_in"] - len(df)
-    keep = ["sample_id", "campaign", "x", "y"]
-    cens = {}
-    for el in elements:
-        col = el.capitalize()
-        parsed = df[col].map(parse_censored)
-        df[f"{col}_ppm"] = [p[0] for p in parsed]
-        df[f"{col}_censored"] = [p[1] for p in parsed]
-        cens[col] = float(df[f"{col}_censored"].mean())
-        keep += [f"{col}_ppm", f"{col}_censored"]
-    report["reprojected_rows"] = int((df["crs_epsg"].astype(str) != target_crs.split(":")[1]).sum())
-    df = reproject_points(df, target_crs)
-    df["x"], df["y"] = df["x"].astype(float), df["y"].astype(float)
-    report["censored_fraction"] = cens
-    report["values_per_element"] = {e.capitalize(): int(df[f"{e.capitalize()}_ppm"].notna().sum()) for e in elements}
-    df = df[keep].dropna(subset=["x", "y"])  # keep a sample even if one element is missing
-    report["rows_out"] = len(df)
-    return df.reset_index(drop=True), report
