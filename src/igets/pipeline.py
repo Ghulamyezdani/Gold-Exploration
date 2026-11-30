@@ -189,9 +189,10 @@ def run(config_path: str, root: str = ".", synthetic: bool = True, quick: bool =
     wofe_tab.to_csv(out / "wofe.csv", index=False)
     hr.to_csv(out / "hide_and_rediscover.csv", index=False)
 
-    plots.data_overview(feats, grid, faults, workings, out / "figures" / "01_input_layers.png")
+    label = cfg.get("plot_label", "SYNTHETIC demo district")
+    plots.data_overview(feats, grid, faults, workings, out / "figures" / "01_input_layers.png", label)
     plots.model_maps(integ, scores, grid, faults, workings, tgdf if len(tgdf) else None, truth,
-                     out / "figures" / "02_models_and_targets.png")
+                     out / "figures" / "02_models_and_targets.png", label)
     plots.success_curves(curves, out / "figures" / "03_success_rate.png")
     plots.cv_comparison(cv, out / "figures" / "04_spatial_vs_random_cv.png")
     plots.shap_bar(shap_global, out / "figures" / "05_shap_importance.png")

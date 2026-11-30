@@ -10,6 +10,7 @@ bounds: [255000, 4330000, 355000, 4430000]   # 100 x 100 km
 cell_size: 500              # the magnetic grid is 500 m, radiometrics 2 km, soils ~1 per 15 km2 -> 500 m cells
 block_size: 10000           # spatial cross-validation blocks
 seed: 42
+plot_label: "REAL public USGS data, Comstock district, Nevada"
 
 paths:
   raw: datasets/nevada
@@ -63,3 +64,4 @@ fuzzy:
 targets:
   top_area_fraction: 0.03
   min_cells: 3
+  max_area_km2: 5            # bigger patches are split into compact drill targets
