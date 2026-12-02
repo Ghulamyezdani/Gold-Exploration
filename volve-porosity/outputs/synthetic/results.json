@@ -110,7 +110,7 @@
   "uncertainty_width_far_from_wells": 0.006376323290169239,
   "p10_p90_coverage_blind_ensemble_only": 0.2401419413919414,
   "p10_p90_coverage_blind_with_residual": 0.8622802197802197,
-  "map_residual_sd_pu": 0.6696919757043456,
+  "map_residual_sd_pu": 0.6696919757043464,
   "sweet_spots": [
     {
       "rank": 1,

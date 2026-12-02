@@ -200,7 +200,7 @@ def segy_summary(path, iline=189, xline=193) -> dict:
         il, xl, x, y = _coords(f)
         s = f.samples
         return {
-            "file": str(path),
+            "file": Path(path).name,
             "n_traces": int(f.tracecount),
             "inline_range": [int(f.ilines.min()), int(f.ilines.max()), int(np.diff(f.ilines).min() if len(f.ilines) > 1 else 1)],
             "xline_range": [int(f.xlines.min()), int(f.xlines.max()), int(np.diff(f.xlines).min() if len(f.xlines) > 1 else 1)],

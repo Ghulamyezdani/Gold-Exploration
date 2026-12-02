@@ -1,5 +1,5 @@
 {
-  "file": "/home/user/Gold-Exploration/volve-porosity/data/synthetic/seismic_synthetic_time.sgy",
+  "file": "seismic_synthetic_time.sgy",
   "n_traces": 10000,
   "inline_range": [
     10000,
