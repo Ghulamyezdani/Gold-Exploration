@@ -1,0 +1,9 @@
+# The repo root ignores outputs/; keep this project's results (figures used by the README)
+!outputs/
+data/raw/
+data/synthetic/
+outputs/*/processed_logs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+volve-env/

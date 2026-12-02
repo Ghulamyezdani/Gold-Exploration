@@ -1,0 +1,28 @@
+{
+  "file": "/home/user/Gold-Exploration/volve-porosity/data/synthetic/seismic_synthetic_time.sgy",
+  "n_traces": 10000,
+  "inline_range": [
+    10000,
+    10099,
+    1
+  ],
+  "xline_range": [
+    2000,
+    2099,
+    1
+  ],
+  "n_samples": 151,
+  "sample_interval": 4.0,
+  "first_sample": 2300.0,
+  "last_sample": 2900.0,
+  "domain_guess": "time (ms)",
+  "x_range": [
+    435000.0,
+    437475.0
+  ],
+  "y_range": [
+    6475000.0,
+    6477475.0
+  ],
+  "sorting": "inline"
+}

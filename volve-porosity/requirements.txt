@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+matplotlib
+segyio
+lasio
+scikit-learn
+xgboost
+shap
+pyyaml
+streamlit
+pytest

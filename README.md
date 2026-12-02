@@ -100,3 +100,7 @@ data/, outputs/           generated, not committed
 * The model is 2D. Depth comes from deposit-type rules and surface-leakage logic; real depth needs drilling
   and inversion (e.g. magnetic inversion with SimPEG).
 * The Library is a 14-deposit illustration. The company's version is built from 10,000+ reports.
+
+---
+
+**Second project in this repo:** [`volve-porosity/`](volve-porosity/README.md): porosity prediction from well logs and 3D seismic, Volve field (North Sea). Same pipeline idea (integrate layers → ML → spatial blind validation → map with uncertainty → rank targets) applied to a reservoir.

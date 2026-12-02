@@ -1,0 +1,49 @@
+# Synthetic Volve-like field (NOT real data). Generate it first:
+#   python scripts/make_synthetic.py
+output_dir: outputs/synthetic
+
+data:
+  las_dir: data/synthetic/las
+  wellheads: data/synthetic/wellheads.csv
+  deviation: data/synthetic/deviation.csv
+  tops: data/synthetic/tops.csv
+  checkshots: data/synthetic/checkshots.csv
+  segy: data/synthetic/seismic_synthetic_time.sgy
+  segy_bytes: {iline: 189, xline: 193}
+  top_horizon: data/synthetic/horizons/top_hugin.csv
+  base_horizon: data/synthetic/horizons/base_hugin.csv
+  faults: data/synthetic/faults.csv
+  truth_map: data/synthetic/truth_phi_map.npy   # synthetic only: lets us score the map itself
+
+tops: {top: "Hugin Fm. Top", base: "Hugin Fm. Base"}
+
+crop: {il: null, xl: null, t_ms: [2300, 2900]}   # inline / crossline / time window to load
+
+petro:
+  rho_ma: 2.65        # quartz matrix density (g/cm3)
+  rho_fl: 1.0         # mud-filtrate density
+  gr_clean_pct: 5     # GR percentile used as clean sand (or set gr_clean: 30)
+  gr_shale_pct: 95    # GR percentile used as shale    (or set gr_shale: 120)
+  vsh_method: linear  # linear | larionov_old | larionov_tertiary
+  phid_shale: auto    # density porosity read in shale; auto = median where Vsh > 0.8
+  rw: 0.07            # formation-water resistivity at reservoir temperature (ohm.m)
+  badhole_in: 1.0     # caliper - bit size above this (inches) = bad hole
+  rho_hc: 0.80        # oil density for the hydrocarbon correction (null = off)
+  sxo_exponent: 1.0   # synthetic data has no invasion; use ~0.2 on real logs
+
+tie:
+  wavelet: statistical   # statistical | ricker
+  ricker_hz: 25
+  max_shift_ms: 20
+  min_corr: 0.5          # wells tying worse than this are dropped from training
+
+upscale: {window_ms: 8}  # boxcar window around each seismic sample
+
+label: PHIE
+
+model:
+  # sweetness dropped: r = 0.998 with envelope in the training table (near-duplicate)
+  features: [amplitude, envelope, cos_phase, inst_freq, rms, rel_ai, coherence, rel_pos]
+  tune: false            # true = nested grouped-CV grid search (slower)
+  n_bootstrap: 20
+  seed: 0

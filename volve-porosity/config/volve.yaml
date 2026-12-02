@@ -1,0 +1,45 @@
+# Real Volve data. Fill in the paths after Phase 1 (download + inventory).
+# The pipeline reads simple formats; docs/DATA_FORMATS.md says how to make each file
+# from what is in the Volve Data Village.
+output_dir: outputs/volve
+
+data:
+  las_dir: data/raw/well_logs_las            # one LAS per well (DLIS -> LAS: see docs)
+  wellheads: data/processed/wellheads.csv    # well, x, y, kb   (UTM 31N, ED50 -- same CRS as the seismic)
+  deviation: data/processed/deviation.csv    # well, md, inc, azi
+  tops: data/processed/tops.csv              # well, top, md
+  checkshots: data/processed/checkshots.csv  # well, tvdss, twt_ms
+  segy: data/raw/seismic/ST10010ZC11_PZ_PSDM_KIRCH_FULL_T.MIG_FIN.POST_STACK.3D.JS-017536.segy  # check the exact name in your listing
+  segy_bytes: {iline: 189, xline: 193}       # confirm with scripts/inventory.py
+  top_horizon: data/processed/horizons/top_hugin.csv    # x, y, twt (OpendTect export)
+  base_horizon: data/processed/horizons/base_hugin.csv
+  faults: null
+
+tops: {top: "Hugin Fm. Top", base: "Hugin Fm. Base"}   # use the exact names in your tops file
+
+crop: {il: null, xl: null, t_ms: [2200, 3000]}   # set il/xl to the area around the wells to save RAM
+
+petro:
+  rho_ma: 2.65
+  rho_fl: 1.0
+  gr_clean_pct: 5
+  gr_shale_pct: 95
+  vsh_method: larionov_old    # Jurassic = older rocks
+  phid_shale: auto
+  rw: 0.07                    # check against the end-of-well reports
+  badhole_in: 1.0
+  rho_hc: 0.80        # Volve oil; null switches the hydrocarbon correction off
+  sxo_exponent: 0.2   # flushed-zone saturation Sxo ~ Sw^0.2
+
+tie: {wavelet: statistical, ricker_hz: 25, max_shift_ms: 30, min_corr: 0.5}
+upscale: {window_ms: 8}
+label: PHIE
+
+# Extra mnemonics found in your files (canonical name -> list of names)
+aliases: {}
+
+model:
+  features: [amplitude, envelope, cos_phase, inst_freq, rms, sweetness, rel_ai, coherence, rel_pos]
+  tune: true
+  n_bootstrap: 20
+  seed: 0
